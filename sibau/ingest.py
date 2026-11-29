@@ -280,7 +280,7 @@ def build_chunks(raw_dir: Path, max_words: int = config.CHUNK_MAX_WORDS, overlap
                 print(f"  excluded by filter: {d['title']}")
             continue
         pages = strip_running_lines(d["pages"])
-        sections = merge_small(split_sections(pages, "Introduction", d["source_type"] == "webpage"), min_section_words)
+        sections = split_sections(pages,"Introduction",d["source_type"] == "webpage")
         slug = slugify(d["title"])
         slugs[slug] += 1
         if slugs[slug] > 1:

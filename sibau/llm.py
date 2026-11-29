@@ -64,8 +64,8 @@ class HFLLM:
 
     def generate(self, messages, max_new_tokens=None, temperature=None) -> str:
         import torch
-        ids = self.tok.apply_chat_template(messages, add_generation_prompt=True,
-                                           return_tensors="pt").to(self.model.device)
+        text = self.tok.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+        ids = self.tok(text, return_tensors="pt").input_ids.to(self.model.device)
         temp = config.TEMPERATURE if temperature is None else temperature
         with torch.no_grad():
             out = self.model.generate(

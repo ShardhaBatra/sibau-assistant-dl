@@ -1,1 +1,1 @@
-{"backend": "st", "model": "intfloat/multilingual-e5-small"}
+{"backend": "tfidf", "model": "intfloat/multilingual-e5-small"}
