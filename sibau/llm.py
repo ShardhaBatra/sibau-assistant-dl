@@ -14,7 +14,7 @@ class MockLLM:
         user = messages[-1]["content"]
         m = re.search(r"\[1\][^\n]*\n(.+?)(?:\n\n\[2\]|\n\nQuestion:)", user, re.S)
         if "Context:" in user and m:
-            first = re.split(r"(?<=[.!?])\s+", m.group(1).strip())[0]
+            first = " ".join(re.split(r"(?<=[.!?])\s+", m.group(1).strip())[:4])
             return f"{first} [1]"
         return "I'm not sure about this. " + REFUSAL
 

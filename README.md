@@ -9,18 +9,35 @@ A university information assistant built around retrieval-augmented generation (
 
 ## Current implementation status
 
-Implemented in the project:
-- PDF/TXT/Markdown and scraped JSONL ingestion.
-- Page-aware chunking and source metadata.
-- TF-IDF and Sentence-Transformers retrieval backends.
-- RAG pipeline, refusal guardrail, FastAPI backend, and Streamlit frontend.
-- QLoRA training and evaluation scripts (actual training and model inference still need to be run and measured).
-- Automated tests for the mock/TF-IDF development path.
+Done and measured:
+- PDF/TXT/Markdown and scraped JSONL ingestion, section-aware chunking (40 documents, 935 chunks).
+- Retrieval with multilingual-e5-small embeddings, refusal guardrail (similarity threshold 0.85), FastAPI backend and Streamlit frontend.
+- Verified-style Q&A dataset: 467 pairs (441 answerable, 26 unanswerable, 334 English, 133 Roman Urdu), split by group into 339 train / 48 validation / 80 test.
+- LoRA fine-tuning of Qwen2.5-1.5B-Instruct on Google Colab (fp32 base weights with LoRA r=16, alpha=32, 3 epochs; this is LoRA, not 4-bit QLoRA).
+- Evaluation of base+RAG versus fine-tuned+RAG on the 80 test questions (see Results).
+- `sibau/patches.py`: demo improvements (hybrid retrieval, cross-encoder reranker, number guard, Roman Urdu fallback).
 
-Not yet completed:
-- The real SIBAU QA dataset in `data/qa/qa.jsonl`.
-- Actual QLoRA training and saved adapter.
-- Real-model evaluation of all four modes.
+Not done:
+- Modes A (base only) and C (fine-tuned only) were not measured.
+- An end-to-end evaluation with the real retriever (`python -m evaluation.run_eval`) and manual rating of answers.
+- The test set has only 6 unanswerable questions; the Roman Urdu answers of the 1.5B model are weak.
+- GGUF export for running the fine-tuned model on a laptop. The real fine-tuned model currently runs on a Colab GPU; on a laptop the app uses the mock model (it quotes the top chunk and is only for checking retrieval and the interface).
+
+## Results (80 held-out test questions)
+
+Each question was given its correct source chunks plus two random chunks, so this tests answer generation, not the retriever.
+
+| Metric | Base + RAG (B) | Fine-tuned + RAG (D) |
+| --- | --- | --- |
+| Correct refusal on unanswerable (of 6) | 3 | 4 |
+| Wrongful refusal on answerable (of 74) | 2 | 0 |
+| Numbers matching reference, all | 0.38 | 0.74-0.76 |
+| Numbers matching, English | 0.38 | 0.76-0.79 |
+| Numbers matching, Roman Urdu | 0.37 | 0.70 |
+
+The fine-tuned model was run twice (0.76 and 0.74). "Numbers matching" is a crude proxy: the share of the reference answer's numbers found in the model answer.
+
+Known issues: with the real retriever some questions get the wrong chunks, the model sometimes states numbers that are not in its context, and the 2020-21 Handbook/Prospectus can disagree with the 2024 Examination Regulations. Confirm important rules with the university office.
 
 ## Project structure
 
@@ -32,7 +49,7 @@ data/raw/      original university sources and scraped JSONL
 data/sample/   fictional sample data used only by tests
 index/         generated chunks and retrieval index
 scripts/       supervised fine-tuning dataset preparation
-training/      QLoRA training and model export
+training/      LoRA/QLoRA training scripts and model export (the Colab run used plain LoRA)
 evaluation/    evaluation and threshold calibration
 tests/         automated tests
 ```
@@ -118,7 +135,7 @@ $env:SIBAU_LLM_BACKEND = "mock"
 pytest -q
 ```
 
-These tests verify the sample/mock workflow. Passing tests do **not** prove that the real Qwen model or QLoRA training has run successfully.
+These tests verify the sample/mock workflow. Passing tests do **not** prove that the real Qwen model or LoRA training works; see Results above.
 
 ## 6. Run the application
 
@@ -136,11 +153,39 @@ streamlit run frontend/app.py
 
 A real language model must be configured for real answer generation. The mock backend is for development/tests only.
 
-## 7. Fine-tuning and evaluation — next stages
+## 7. Fine-tuning, evaluation and the real model (Colab)
 
-Prepare at least 200 verified question-answer examples in `data/qa/qa.jsonl` before training. Answers must be checked against official sources; do not invent missing university rules. Keep test examples out of training data.
+Prepare the splits (already included in `data/qa/sft/`):
 
-Then follow the scripts in `scripts/`, `training/`, and `evaluation/` to prepare SFT splits, run QLoRA, evaluate modes A–D, and report measured results. Do not report expected or fabricated performance values as experimental results.
+```powershell
+python -m scripts.build_sft_data --qa data/qa/qa.jsonl
+```
+
+Training and the base-vs-fine-tuned comparison were run in a Colab notebook (`Untitled11.ipynb`, rename it to `notebooks/train_eval.ipynb`). The adapter is stored in Google Drive, not in this repository.
+
+To try the real model on Colab (GPU runtime):
+
+```python
+from google.colab import drive; drive.mount("/content/drive")
+!git clone https://github.com/ShardhaBatra/sibau-assistant-dl /content/sibau
+!pip install -q sentence-transformers pypdf pymupdf
+import os, sys
+sys.path.insert(0, "/content/sibau"); os.chdir("/content/sibau")
+os.environ["SIBAU_LLM_BACKEND"] = "hf"
+os.environ["SIBAU_EMBED_BACKEND"] = "st"
+os.environ["SIBAU_FT_ADAPTER"] = "/content/drive/MyDrive/sibau/adapter"
+import sibau.patches
+from sibau import pipeline
+print(pipeline.answer("How many courses can I withdraw from in a semester?", "D")["answer"])
+```
+
+End-to-end evaluation of modes A-D with the real retriever (Colab, after the environment variables above):
+
+```bash
+python -m evaluation.run_eval --modes A B C D
+```
+
+On a laptop without a GPU set `SIBAU_RERANK=0` before importing `sibau.patches`, or use the mock model (`SIBAU_LLM_BACKEND=mock`) to check retrieval and the interface only.
 
 ## Important document-version note
 
