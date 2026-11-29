@@ -1,0 +1,21 @@
+FICTIONAL SAMPLE DOCUMENT - for testing the pipeline only. Replace with real SIBAU policy PDFs.
+
+Section 1: Attendance
+Students must maintain at least 75% attendance in each course to be eligible to sit in the final examination.
+A student with attendance between 65% and 74% may apply to the Dean for condonation with a valid medical certificate.
+Students with attendance below 65% will be marked as deficient and must repeat the course.
+
+Section 2: Examination Rules
+Students must carry their university ID card to every examination.
+Mobile phones are not allowed in the examination hall.
+Use of unfair means in an examination results in a zero in that paper and a report to the Disciplinary Committee.
+
+Section 3: Grading and Probation
+A student whose CGPA falls below 2.00 at the end of a semester is placed on academic probation.
+A student on probation for two consecutive semesters may be asked to leave the program.
+A course may be repeated to improve a grade; the latest grade is counted in the CGPA.
+
+Section 4: Fee Policy
+Fee must be paid before the deadline announced by the Finance Office each semester.
+A late fee fine is charged for each week of delay after the deadline.
+Fee refund requests must be submitted within one week of the start of classes.
