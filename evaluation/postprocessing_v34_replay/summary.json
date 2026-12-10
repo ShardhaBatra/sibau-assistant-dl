@@ -1,0 +1,134 @@
+{
+  "scope": "Offline replay of 104 saved raw outputs on 52 English development questions. No new model, training or retrieval run.",
+  "checks": {
+    "all_frozen_v33_outputs_reproduced": true,
+    "all_excerpt_ranges_literal_and_not_contents": true,
+    "all_existing_source_fields_and_guards_unchanged": true
+  },
+  "models": {
+    "base_rag": {
+      "before_origins": {
+        "source_excerpt": 41,
+        "guard": 4,
+        "refusal": 1,
+        "source_fields": 6
+      },
+      "after_origins": {
+        "source_excerpt": 41,
+        "guard": 4,
+        "source_fields": 6,
+        "model": 1
+      },
+      "changed_answers": [
+        "q408",
+        "q447",
+        "q396",
+        "q456",
+        "q435",
+        "q358",
+        "q354",
+        "q360",
+        "q421",
+        "q365",
+        "q329",
+        "q334",
+        "q339",
+        "q370",
+        "q345",
+        "q356",
+        "q273",
+        "q268",
+        "q284",
+        "q321",
+        "q282",
+        "q255",
+        "q226",
+        "q202",
+        "q166",
+        "q249",
+        "q145",
+        "q152",
+        "q155",
+        "q186",
+        "q200",
+        "q142",
+        "q120",
+        "q157",
+        "q121",
+        "q107",
+        "q099",
+        "q077",
+        "q062",
+        "q061",
+        "q087",
+        "q035"
+      ],
+      "answerable_refusal_before": [
+        "q345"
+      ],
+      "answerable_refusal_after": []
+    },
+    "lora_rag": {
+      "before_origins": {
+        "source_excerpt": 41,
+        "guard": 4,
+        "refusal": 1,
+        "source_fields": 6
+      },
+      "after_origins": {
+        "source_excerpt": 42,
+        "guard": 4,
+        "source_fields": 6
+      },
+      "changed_answers": [
+        "q408",
+        "q447",
+        "q396",
+        "q456",
+        "q435",
+        "q358",
+        "q354",
+        "q360",
+        "q421",
+        "q365",
+        "q329",
+        "q334",
+        "q339",
+        "q370",
+        "q345",
+        "q356",
+        "q273",
+        "q268",
+        "q284",
+        "q321",
+        "q282",
+        "q255",
+        "q226",
+        "q202",
+        "q166",
+        "q249",
+        "q145",
+        "q152",
+        "q155",
+        "q186",
+        "q200",
+        "q142",
+        "q120",
+        "q157",
+        "q121",
+        "q107",
+        "q099",
+        "q077",
+        "q062",
+        "q061",
+        "q087",
+        "q035"
+      ],
+      "answerable_refusal_before": [
+        "q345"
+      ],
+      "answerable_refusal_after": []
+    }
+  },
+  "accuracy": "Not measured. Literal support and format checks do not establish completeness or semantic accuracy."
+}

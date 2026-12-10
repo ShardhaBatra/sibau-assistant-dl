@@ -1,0 +1,23 @@
+name: Model-free tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      SIBAU_LLM_BACKEND: mock
+      SIBAU_EMBED_BACKEND: tfidf
+      SIBAU_RERANK: "0"
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m pytest tests -q
+      - run: python -m training.train_lora --check-data
+      - run: python -m scripts.validate_index
+      - run: python -m evaluation.replay_postprocessing_v34

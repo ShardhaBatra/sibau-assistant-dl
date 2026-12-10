@@ -1,0 +1,5 @@
+# Optional local GGUF inference backend.
+# On Windows, install a compatible prebuilt wheel or follow llama.cpp's
+# official installation instructions for your Python/CUDA toolchain.
+-r requirements.txt
+llama-cpp-python>=0.2.80

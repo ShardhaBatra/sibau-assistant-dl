@@ -90,7 +90,8 @@ def test_api(retriever, tmp_path, monkeypatch):
         assert c.post("/chat", json={"question": "hello there", "mode": "Z"}).status_code == 400
         assert c.post("/feedback", json={"message_id": r["message_id"], "helpful": True}).json()["ok"]
         assert c.post("/feedback", json={"message_id": 999, "helpful": True}).status_code == 404
-        assert len(c.get(f"/history/{r['session_id']}").json()) == 1
+        saved = c.get(f"/history/{r['session_id']}").json()
+        assert len(saved) == 1 and saved[0]["answer_origin"] == r["answer_origin"]
         s = c.post("/chat/stream", json={"question": "minimum attendance for final exam", "mode": "D"})
         assert "event: sources" in s.text and "event: done" in s.text
 

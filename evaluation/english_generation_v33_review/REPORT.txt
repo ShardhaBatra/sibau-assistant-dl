@@ -1,0 +1,42 @@
+English generation V3.3 review
+
+Six narrowly scoped source-field outputs improved. The citation gate and lexical excerpt fallback over-replace model answers and introduce incomplete or irrelevant outputs. No final answer in either variant has model origin. This is not evidence of LoRA answer accuracy improvement.
+
+Final outputs per model:6 source-field renderings;41 source excerpts;4 unanswerable guard refusals;1 false refusal on an answerable question;0 accepted raw model answers.
+All52 final answers are identical between base and LoRA.
+
+q005: Source-field rendering fixes Rs.128,000 total and three fee components. Raw base still shows inconsistent arithmetic; raw LoRA gives an unsupported source year.
+
+q004: Source-field rendering supplies the correct full admission total and components.
+
+q012: Source-field rendering binds the Rs.9,000 waiver to self-paying BSCS and preserves donor exception. Raw base still incorrectly chooses Rs.49,400.
+
+q041: Source-field rendering preserves 93 and above and the practical band. Raw models still misread the question/boundary.
+
+q040: Source-field rendering correctly preserves A-minus3.67 grade points.
+
+q266: Source-field rendering supplies entrance50, essay25, interview25, plus eligibility citation.
+
+q273: Fallback chooses the postgraduate table of contents instead of the retrieved PhD admission requirements. Generation-time answer coverage regresses despite unchanged retrieval.
+
+q447: Fallback cuts the fee-concession clause before its examples and conditions. Raw LoRA still repeats invented fee categories to the token limit.
+
+q282: Scope selection correctly isolates the PhD progression passage, but fallback spends most of its budget on preceding grade rows and cuts the progression clause.
+
+q345: New false refusal on an answerable accreditation question. Literal keyword matching misses inflected forms such as accreditations versus accredited and recognitions versus recognized.
+
+q249: Guarded excerpt removes the invented response time, but includes unrelated cafeteria/shop information. Raw LoRA still invents15-minute response time.
+
+q226: Correctly cited raw time answer is rejected by a numerical string check; source and answer time notation differ. This is not proof that the time claim is false.
+
+Next fixes:
+Preserve source-field renderers; keep raw-model and final-system evaluations separate.
+Repair fallback selection: exclude tables of contents, preserve relevant anchors, match inflected terms, select complete question-relevant sentences/clauses and preserve exceptions.
+Treat missing citations as a formatting/support-recovery issue; do not automatically replace a useful answer with an arbitrary keyword window. Never fabricate citations or treat label presence as support proof.
+Normalize list numbering and equivalent time/number formats before numeric checks; explicitly distinguish such diagnostic flags from factual errors.
+Use saved outputs to regression-test postprocessing before another costly neural rerun.
+
+Limits:
+No overall factual accuracy percentage assigned.
+Zero final numeric-string warnings is expected for copied excerpts and does not establish semantic correctness.
+Original V3.2 base commit was unrecorded, so historical raw generation comparison is not guaranteed byte-identical model weights.

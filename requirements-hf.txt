@@ -1,0 +1,8 @@
+# Optional Hugging Face + LoRA inference backend.
+# For NVIDIA GPU inference, install a PyTorch build matching your CUDA runtime.
+-r requirements.txt
+torch
+transformers
+peft
+accelerate
+bitsandbytes>=0.46.1

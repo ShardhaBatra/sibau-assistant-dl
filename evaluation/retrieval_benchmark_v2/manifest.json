@@ -1,0 +1,27 @@
+{
+  "benchmark_sha256": "e60b30be4d5ed48d8bdbcda06d6184e4625f5098c80608b655584a5a07e95045",
+  "index_sha256": {
+    "chunks.jsonl": "78e50adb7e31210acb5cc8cb1fe9898acc35fc278e570da2abf863104842084c",
+    "embeddings.npy": "17967dc020620bd40faede923368a8988a412fdab6c7791f15957542c1ecdbfd",
+    "meta.json": "7bdf325ff44679d4f65c5a1a60bdc6f6167502d298ad6f0e8fc286f318e83547"
+  },
+  "code_sha256": {
+    "sibau/rag.py": "04bbfdaf489a86e777fe7076abda4b7119b7525867f7c2f2e30f8f6e4fba0cf4",
+    "sibau/retriever.py": "77bc7d3929456f87b4b20d7f5af632a8201f1881b354a30ee9a085432bd8a3dc",
+    "evaluation/run_retrieval_benchmark.py": "2de9ead5a76ac639b113ebde9ca5b2eaeb2549dd2f284cb8b2b3ed27750b055b"
+  },
+  "top_k": 5,
+  "candidate_k": 20,
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "rerank_batch_size": 4,
+  "offline": true,
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.4.6"
+  },
+  "role": "development/regression; previously tuned questions",
+  "metric_scope": "canonical evidence-ID coverage and guard decisions, not generated-answer correctness",
+  "signature": "210b37bfe52134cfcc7928a09a13fddb643e9b0e58efb1163b9b6d4550a017eb"
+}

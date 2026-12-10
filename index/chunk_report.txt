@@ -1,45 +1,45 @@
-Total chunks: 935 from 40 documents
-Words per chunk: min 6, median 196, max 290
-Chunks under 30 words: 8   over 300 words: 0
+Total chunks: 1190 from 40 documents
+Words per chunk: min 6, median 140, max 290
+Chunks under 30 words: 244   over 300 words: 0
 
 Chunks per document:
-   280  Updated Prospectus 20-21
-   267  SIBA-Student-Handbook-2020-21_Updated
-    75  Quality Assurance Policy of SIBAU
-    74  ExaminationsRegulations 2024
-    34  Postgraduate-Rules-Sukkur-IBA-University
-    26  HEC Policy for Students with Disabilities
-    20  Harassment Policy-REVISED 2025-Protection Against Sexual Harassment in HEIs
-    19  ACT-Protection Against Harassment of Women at Workplace
-    15  Student Resources - Sukkur IBA University
-    15  Annexure-C Schema of BS AI
-    11  BS AI Fall 2025 Schema
-    10  SIBA-Student-Fee-Refund-Policy
-     7  B.Ed (Hons) - 4 YEARS - FOR WEBSITE
+   363  SIBA-Student-Handbook-2020-21_Updated
+   310  Updated Prospectus 20-21
+   106  Quality Assurance Policy of SIBAU
+    78  ExaminationsRegulations 2024
+    36  Postgraduate-Rules-Sukkur-IBA-University
+    36  HEC Policy for Students with Disabilities
+    26  Harassment Policy-REVISED 2025-Protection Against Sexual Harassment in HEIs
+    21  ACT-Protection Against Harassment of Women at Workplace
+    20  Annexure-C Schema of BS AI
+    19  Student Resources - Sukkur IBA University
+    17  SIBA-Student-Fee-Refund-Policy
+    16  CSE-Course-schema
+    14  Enrollment-Form
+    14  Course-schema-BS-Economics
+    13  BS AI Fall 2025 Schema
+    10  B.Ed (Hons) - 4 YEARS - FOR WEBSITE
+     8  No dues Forms for Transcript and Certificates
+     7  Fee Structure Main Campus 2025-26
+     7  Refund Application_Website
+     7  B.Ed 2.5 (Extension) degree program -Revised
      6  HOSTEL AFFIDAVIT for Female Students
-     6  CSE-Course-schema
-     5  Enrollment-Form
-     5  Refund Application_Website
+     6  sibau_forms_procedures
+     5  Notification-Zero Tolerance Harrasment Policy
+     5  Updated-degree-form
      5  HOSTEL AFFIDAVIT for Male Students FALL-2023
-     5  sibau_forms_procedures
-     4  Fee Structure Main Campus 2025-26
-     4  Updated-degree-form
-     4  Course-schema-BS-Economics
-     3  Hostel Form
-     3  Office of Research, Innovation and Commercialization (ORIC) - Sukkur IBA University
-     3  Notification-Zero Tolerance Harrasment Policy
-     3  No dues Forms for Transcript and Certificates
+     4  Hostel Form
+     4  Office of Research, Innovation and Commercialization (ORIC) - Sukkur IBA University
+     3  Form for Issuance of Migration Certificate
+     3  Notification - The Harassment Committee 2024
      3  HEC Committee on Students with Disabilities Accessibility Committee
+     3  Notification of Committee-HEC Policy on Protection Against Sexual Harassment in HEIs
+     3  Application Form for Hostel Accommodation
      3  Course Scheme BS and AD Physical
-     3  B.Ed 2.5 (Extension) degree program -Revised
-     2  Form for Issuance of Migration Certificate
-     2  Notification - The Harassment Committee 2024
-     2  Notification of Committee-HEC Policy on Protection Against Sexual Harassment in HEIs
-     2  Application Form for Hostel Accommodation
+     2  ADC Withdrawl Application Form
      2  Parents Permission Form for Female Students
-     2  BS AF Program PLOs-Eligibility
      1  Undergraduate Programs - Sukkur IBA University
      1  Contact US - Sukkur IBA University
      1  Recounting Form
-     1  ADC Withdrawl Application Form
      1  Room_Acquisition_Form_Students
+     1  BS AF Program PLOs-Eligibility

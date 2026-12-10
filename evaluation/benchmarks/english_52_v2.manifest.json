@@ -1,0 +1,28 @@
+{
+  "benchmark": "english_52_v2.jsonl",
+  "benchmark_sha256": "e60b30be4d5ed48d8bdbcda06d6184e4625f5098c80608b655584a5a07e95045",
+  "archived_input_sha256": "df326f4d2c2871eb24a834dd72a848e0c3798f991bcf845ce6ad34bf761774c4",
+  "questions": 52,
+  "answerable": 48,
+  "reference_corrections": [
+    "q062",
+    "q077",
+    "q087",
+    "q121",
+    "q145",
+    "q152",
+    "q155",
+    "q157",
+    "q282",
+    "q356",
+    "q360",
+    "q370"
+  ],
+  "index_sha256": {
+    "chunks.jsonl": "78e50adb7e31210acb5cc8cb1fe9898acc35fc278e570da2abf863104842084c",
+    "embeddings.npy": "17967dc020620bd40faede923368a8988a412fdab6c7791f15957542c1ecdbfd",
+    "meta.json": "7bdf325ff44679d4f65c5a1a60bdc6f6167502d298ad6f0e8fc286f318e83547"
+  },
+  "role": "development/regression; not an untouched held-out test",
+  "scope": "References qualified to extracted text; original ambiguities remain explicit."
+}

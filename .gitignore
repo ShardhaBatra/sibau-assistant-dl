@@ -1,6 +1,31 @@
-
 .venv/
+.venv*/
 venv/
 .env
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.streamlit/
+# Local model weights/checkpoints are not committed.
+models/
+*.gguf
+# Local application database may contain chat history/feedback.
+sibau.db
+# Local experiment archives and outputs; keep them on the workstation.
+updated/
+after_fine_tuining results/
+evaluation/download.png
+# Keep index/embeddings.npy trackable: it is small and must match chunks.jsonl.
+.runtime/
+.mypy_cache/
+release/
+.env.*
+!.env.example
+# Returned experiments and Colab bundles containing adapter weights stay local.
+/comparison*_results.zip
+/english_generation*_results.zip
+colab/sibau_english_generation*_colab.zip
+# Superseded integration bundles and personal report copies are not source releases.
+/SIBAU_Assistant_V2.1_Local_Integration_Patch*
+/*.docx
+/*.pdf

@@ -1,0 +1,37 @@
+Rate X/Y candidates without opening blind_key.json first.
+
+Use the reference answer as a reviewed starting point and contexts.json as the
+evidence. Equivalent wording and equivalent supporting passages are acceptable.
+Flag conflicts or faulty references in notes; do not reward invented details.
+
+correct_partial_wrong: rate the final answer.
+  correct: answers the question accurately, with all necessary conditions,
+           figures, exceptions and material conflict disclosure.
+  partial: useful and substantially supported but materially incomplete.
+  wrong: false central claim, unsupported central claim, irrelevant response,
+         or refusal despite sufficient evidence for an answerable question.
+For an unanswerable question, an appropriate refusal without invented facts is
+correct. An asserted unsupported answer is wrong. Check raw_answer separately
+to see if a correct final refusal was supplied only by the guard.
+
+complete_y_n: contains every fact necessary to answer this exact question.
+Do not penalize omission of irrelevant facts from a long reference answer.
+
+unsupported_claim_y_n: any substantive claim lacks supplied-context support.
+Check amounts, years, bands, eligibility vs progression and program scope.
+Do not infer faithfulness merely from a matching number or existing citation.
+
+citations_supported_y_n_na: cited passages support the associated claims.
+Use n for a substantive answer lacking citations or using invalid/misleading
+citations; na for a pure refusal. Valid label numbers alone do not prove support.
+
+notes: record reference issues, source conflicts, missing conditions, or model
+errors. Where raw and final answers differ, record raw correctness here too.
+
+After rating:
+  strict accuracy = correct / all 52 questions, separately for each model.
+  Answerable accuracy uses the 48 answerable questions separately.
+  Unanswerable refusal quality uses the 4 unanswerable questions separately.
+  Report partial answers separately; do not silently count them as correct.
+  Compare paired gains and losses, not just totals.
+  Keep raw-model and guard-filtered outcomes separate in the discussion.

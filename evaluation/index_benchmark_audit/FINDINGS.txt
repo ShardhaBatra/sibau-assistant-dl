@@ -1,0 +1,133 @@
+SIBAU INDEX AND BENCHMARK EVIDENCE AUDIT
+Reviewed: 2026-12-09 (Asia/Karachi)
+
+RESULT
+The current index is internally consistent. The first accuracy task is to repair
+benchmark evidence and scoring expectations, not rebuild the embeddings.
+
+INDEX VALIDATION
+- 1,190 chunks; 1,190 unique IDs; 40 documents.
+- float32 embedding matrix: (1190, 384).
+- All values finite; no zero vectors; row norms approximately 1.
+- No empty bodies, missing required metadata fields, or exact normalized duplicate bodies.
+- Re-encoded every passage offline using the cached multilingual-e5-small encoder,
+  including the same 'passage: ' prefix and normalized embeddings.
+- All 1,190 re-encoded vectors are exactly equal to the stored vectors
+  (maximum absolute difference 0.0); every passage's own stored row is its top match.
+- This proves correspondence for the current cached encoder. It does not establish
+  correctness of OCR, policy interpretation, document currency, or citations.
+- 244 bodies (20.5%) contain fewer than 30 words. Some are useful table continuations;
+  others are headings/fragments. Do not discard them indiscriminately.
+- Misleading section labels include BUS ROUTES for medical services, CGPA 2.2 for
+  admission procedures, and a company-list heading for ORIC functions.
+- Fee transcription provenance says printed page 25 while text-ingestion page metadata
+  uses the text file's pagination. Preserve the distinction in citations.
+
+BENCHMARK EVIDENCE VALIDATION
+- The archived English benchmark has 52 questions: 48 answerable and 4 abstention cases.
+- All 69 original source-ID references exist in the current index. Existence is not
+  semantic validity: the same ID strings refer to different passages after re-chunking.
+- Manual review of original evidence sets against extracted text:
+    43 answerable questions: no direct support for the expected answer.
+     2 answerable questions: partial support only (q266, q107).
+     3 answerable questions: sufficient supporting text present (q321, q255, q145).
+     4 unanswerable questions: no source mapping applicable.
+- These are evidence-label audit classifications, NOT measured retrieval accuracy.
+- The existing local_verified_evidence.json covers only 16/52 questions.
+- Its validator checks only that IDs exist. It cannot catch wrong content, omitted
+  supporting passages, or a mapping that includes an unrelated benefit category.
+- Added a reviewed source set for every answerable question and notes for all 52.
+  Reviewed source sets are useful evidence bundles, not exhaustive alternative-source
+  lists and not an automatic all-IDs-required scoring rubric.
+- q456 should use the degree-document waiver passage. Tuition/concession passage
+  D:0017 alone must not count as sufficient support for degree-document waivers.
+- Multi-passage examples include employer plus alumni surveys (q435), hostel facilities
+  plus furniture/mess (q334), and both conflicting attendance provisions (q077).
+
+REFERENCE ANSWERS REQUIRING CORRECTION OR QUALIFICATION (12)
+q062: Preserve permission to write name/CMS-ID on question paper; blanket prohibition
+      in the original reference loses the exception.
+q152: Source says 'proposed' policy and 'may be regulated'; original reference uses
+      unconditional wording.
+q356: Prospectus says no transfer; 2024 regulations allow partner universities and
+      IBA Karachi. Qualify by policy version or explicitly state the conflict.
+q121: Regulations and degree form describe different duplicate-degree fee procedures.
+      Specify source/version rather than requiring one unconditional procedure.
+q077: Existing reference already reports a conflict. Keep both passages and accept a
+      qualified answer; do not force a single reconciled rule.
+q370: Literal '20/25 out of 40/50' needs original-source verification. Do not require
+      one denominator interpretation as uniquely correct in automated scoring.
+q282: Preserve GPA versus CGPA wording and do not invent treatment of exactly 2.5;
+      source's probation/dropout intervals leave a boundary gap.
+q155: Preserve uncertain probation endpoints and permit the documented extension
+      rather than treating the shorter reference as exhaustive.
+q360: Specify BBA/BS program; an Agribusiness BBA test paragraph is not proof that
+      the same admission tests apply to every BS program.
+q145: Specify handbook/program; other handbook sections use different test language.
+q157: Specify historical general handbook rule, not universal PhD progression.
+q087: Qualify degree/program and source context; postgraduate limits are program-specific.
+
+ABSTENTION CASES
+- No explicit Pharm-D/Pharm D/Doctor of Pharmacy/Pharmacy or swimming-pool body anchors
+  found, and no 2027-28 fee-year body anchor found.
+- No body passage establishes a 2020 tuition schedule. A 2020-21 document title or
+  navigation reference does not date a tuition schedule.
+- Absence in this corpus supports abstention, not a factual assertion that a program
+  or facility does not exist in the world.
+- A targeted guard probe found a limitation: evidence_guard accepts the 2020 tuition
+  question with handbook chunk -0277 (degree/affidavit fees), returning None. The title
+  supplies the year and the body supplies generic fee/amount language. This is a
+  reproducible guard weakness, not a claim that the live retriever selected that chunk.
+  Require tuition-fee type and an explicit schedule year instead of document title alone.
+
+EVALUATION SPLIT CHECK
+- All 52 benchmark questions match test_qa.jsonl by normalized question text.
+- None match train_qa.jsonl or val_qa.jsonl by normalized question text.
+- This checks exact normalized question overlap, not semantic leakage.
+- The notebook tuned retrieval/prompt rules on these questions, so they now function
+  as a development/regression set. Use fresh unseen questions for final accuracy claims.
+- q004 and q005 share the same admission-cost intent; keep them in one question group.
+
+FIX ORDER
+1. Replace stale evidence labels with reviewed current-index mappings and source-body
+   hashes. Preserve historical archives. Resolve the 12 reference flags before scoring.
+2. Extend validation beyond ID existence: bind evidence to index hashes, validate facts
+   and exceptions, and distinguish partial evidence from complete evidence.
+3. Use question-only production retrieval to measure evidence coverage. The candidate
+   discovery in this audit used reference answers and MUST NOT be reported as accuracy.
+   Recognize valid alternative passages and separate core facts from optional details.
+4. Repair the fee-year/type guard; retain a regression case for unrelated degree fees.
+5. Clean targeted section/OCR/table issues under a NEW index version. Re-embed changed
+   text and re-audit mappings. Keep the currently verified index frozen until then.
+6. Compare base versus adapter generation on identical verified context; retrain only
+   after the failure source is measured. This audit does not measure answer accuracy.
+
+ARTIFACTS
+index_health.json: index checks and fingerprints.
+embedding_correspondence.json: full 1,190-row re-encoding comparison.
+benchmark_review_summary.json: counts and exact split-overlap results.
+evidence_review.csv: one row per question with original/reviewed IDs and audit notes.
+reviewed_benchmark.jsonl: original question/reference preserved, with reviewed IDs,
+  source-body hashes, review status and index fingerprint added.
+benchmark_evidence_discovery.json: reference-assisted candidate discovery and full
+  original/current evidence text. Diagnostic only.
+guard_probe.json: targeted fee guard counterexample.
+
+REPRODUCE FROM PROJECT ROOT
+.\.venv311\Scripts\python.exe -m scripts.validate_index
+.\.venv311\Scripts\python.exe -m evaluation.validate_local_evidence
+.\.venv311\Scripts\python.exe -m evaluation.audit_index_benchmark
+.\.venv311\Scripts\python.exe -m evaluation.verify_embedding_correspondence
+
+LIMITS AND CHANGES
+Source review used extracted chunk text, not original PDF rendering or external
+verification of present-day university policy. No production chunks, embeddings,
+models, original benchmark archive, or runtime retrieval behavior were changed.
+The new audit scripts and review artifacts make the findings reproducible.
+
+FOLLOW-UP IMPLEMENTATION (2026-12-09)
+The historical audit above is preserved. The active corrected benchmark is now
+evaluation/benchmarks/english_52_v2.jsonl: all 48 answerable mappings replaced,
+12 reference answers qualified, and passage/index fingerprints enforced.
+The production fee guard now rejects cover-year-only and unrelated-fee support.
+See evaluation/retrieval_benchmark_v2/ for the question-only production run.

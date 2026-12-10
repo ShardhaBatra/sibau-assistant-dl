@@ -1,192 +1,100 @@
-# SIBAU Assistant — Deep Learning Project
+# SIBAU Assistant — English research prototype
 
-A university information assistant built around retrieval-augmented generation (RAG), with four configurations planned for comparison:
+A Sukkur IBA University information assistant combining official-document retrieval, a Qwen2.5-1.5B LoRA adapter, and conservative answer postprocessing. The active evaluation and interface use English. The historical training dataset also contains Roman Urdu; Roman Urdu generation is outside the present release scope.
 
-- **A — Prompt-only:** base language model without retrieval.
-- **B — RAG-only:** base language model with retrieved university context.
-- **C — Fine-tuning-only:** fine-tuned language model without retrieval.
-- **D — RAG + Fine-tuning:** fine-tuned language model with retrieved university context.
+**Status:** functional research prototype. Retrieval results are measured; overall answer accuracy is not established. LoRA raw answers still show hallucinations and repetition. Source-field rendering and labelled excerpts mitigate those failures but must not be reported as model improvements. This is not an authoritative university policy service.
 
-## Current implementation status
+## What is included
 
-Done and measured:
-- PDF/TXT/Markdown and scraped JSONL ingestion, section-aware chunking (40 documents, 935 chunks).
-- Retrieval with multilingual-e5-small embeddings, refusal guardrail (similarity threshold 0.85), FastAPI backend and Streamlit frontend.
-- Verified-style Q&A dataset: 467 pairs (441 answerable, 26 unanswerable, 334 English, 133 Roman Urdu), split by group into 339 train / 48 validation / 80 test.
-- LoRA fine-tuning of Qwen2.5-1.5B-Instruct on Google Colab (fp32 base weights with LoRA r=16, alpha=32, 3 epochs; this is LoRA, not 4-bit QLoRA).
-- Evaluation of base+RAG versus fine-tuned+RAG on the 80 test questions (see Results).
-- `sibau/patches.py`: demo improvements (hybrid retrieval, cross-encoder reranker, number guard, Roman Urdu fallback).
+- 40-source knowledge base; 1,190 unique chunks and a matching 1,190 x 384 E5 embedding matrix.
+- Dense E5 + sparse TF-IDF retrieval, BGE reranking, related-section/table routing, and top-five context selection. A separate vector database is unnecessary at this corpus size.
+- Program/year fee isolation, PhD admission/progression separation, explicit source-field answers, numerical checks, literal citation recovery and source-excerpt fallback.
+- FastAPI chat, checked streaming, persistent history and feedback; Streamlit interface showing answer provenance and mock-backend status.
+- Model-free tests, saved English evaluation evidence, reproducible postprocessing replay and an ordinary-LoRA training recipe.
 
-Not done:
-- Modes A (base only) and C (fine-tuned only) were not measured.
-- An end-to-end evaluation with the real retriever (`python -m evaluation.run_eval`) and manual rating of answers.
-- The test set has only 6 unanswerable questions; the Roman Urdu answers of the 1.5B model are weak.
-- GGUF export for running the fine-tuned model on a laptop. The real fine-tuned model currently runs on a Colab GPU; on a laptop the app uses the mock model (it quotes the top chunk and is only for checking retrieval and the interface).
+## Quick start: model-free application demo
 
-## Results (80 held-out test questions)
-
-Each question was given its correct source chunks plus two random chunks, so this tests answer generation, not the retriever.
-
-| Metric | Base + RAG (B) | Fine-tuned + RAG (D) |
-| --- | --- | --- |
-| Correct refusal on unanswerable (of 6) | 3 | 4 |
-| Wrongful refusal on answerable (of 74) | 2 | 0 |
-| Numbers matching reference, all | 0.38 | 0.74-0.76 |
-| Numbers matching, English | 0.38 | 0.76-0.79 |
-| Numbers matching, Roman Urdu | 0.37 | 0.70 |
-
-The fine-tuned model was run twice (0.76 and 0.74). "Numbers matching" is a crude proxy: the share of the reference answer's numbers found in the model answer.
-
-Known issues: with the real retriever some questions get the wrong chunks, the model sometimes states numbers that are not in its context, and the 2020-21 Handbook/Prospectus can disagree with the 2024 Examination Regulations. Confirm important rules with the university office.
-
-## Project structure
-
-```text
-backend/       FastAPI application
-frontend/      Streamlit interface
-sibau/         ingestion, chunking, retrieval, LLM and RAG pipeline
-data/raw/      original university sources and scraped JSONL
-data/sample/   fictional sample data used only by tests
-index/         generated chunks and retrieval index
-scripts/       supervised fine-tuning dataset preparation
-training/      LoRA/QLoRA training scripts and model export (the Colab run used plain LoRA)
-evaluation/    evaluation and threshold calibration
-tests/         automated tests
-```
-
-## 1. Setup on Windows
-
-Run commands from the project root (the folder containing this README):
+Python 3.11 is the tested interpreter. From this folder on Windows:
 
 ```powershell
-python -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements-test.txt
+python -m scripts.run_demo_backend
 ```
 
-If PowerShell blocks activation, use Command Prompt:
-
-```bat
-.venv\Scripts\activate.bat
-```
-
-## 2. PDF OCR setup
-
-The ingestion code uses PyMuPDF for PDF extraction and can OCR scanned pages with Tesseract.
-
-1. Install the Tesseract OCR desktop application separately. Installing the Python package `pytesseract` alone is not sufficient.
-2. If Tesseract is not on PATH, set its executable path in PowerShell:
+In a second terminal, activate the same environment and run:
 
 ```powershell
-$env:TESSERACT_CMD = "C:\Program Files\Tesseract-OCR\tesseract.exe"
+python -m streamlit run frontend/app.py
 ```
 
-3. OCR is optional for PDFs with selectable text. Use `--ocr` when you want the ingestion script to OCR pages that have little/no selectable text.
+Open the displayed local Streamlit URL. The demo uses **fictional sample policies and a mock model**. It builds `.runtime/demo/index` and `.runtime/demo/demo.db`, leaving the real index and chat database untouched. It does not demonstrate trained-model accuracy.
 
-## 3. Build the university knowledge base
+## Run with the university index and real model
 
-The ingestion script merges:
-- Records from `data/raw/sibau_documents.jsonl`.
-- Additional PDFs, TXT and Markdown files in `data/raw/` that are not already represented in the JSONL.
-- Same-name TXT companions in preference to their PDF when a human-checked transcription is available. The original PDF is retained as the official source file.
+1. Install `requirements.txt`; validate the committed index with `python -m scripts.validate_index`. Do not rebuild only one component of the index.
+2. Copy `.env.example` to `.env`; do not commit `.env`.
+3. Choose `SIBAU_LLM_BACKEND=llama_cpp` for local GGUF inference and install `requirements-llama.txt`. The fine-tuned file is expected at `models/gguf/sibau-qwen-1.5b-checkpoint170-Q4_K_M.gguf`; supply the corresponding base GGUF for base-model modes. Override paths in `.env` as needed.
+4. Alternatively, choose `SIBAU_LLM_BACKEND=hf`, install `requirements-hf.txt` on a suitable GPU runtime, and place the checkpoint-170 adapter at `models/checkpoint-170`. Qwen base weights are downloaded separately.
+5. Start `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`, then the Streamlit command above.
 
-Run from the project root:
+Weights are not distributed in the source release. A fresh checkout needs the trained adapter or GGUF supplied separately. `mock` remains a demo backend, not a replacement for those weights. Initial E5/BGE downloads and CPU reranking can be slow; the returned Colab timings do not describe laptop performance.
+
+Modes A/C use base/fine-tuned models without retrieval. Modes B/D add retrieval and system postprocessing. A source-field shortcut can answer without a model call; the API records `model_called` and `answer_origin`. RAG streaming buffers the draft until postprocessing finishes. Existing database rows are preserved when provenance columns are added at startup.
+
+## Actual retrieval results
+
+Corrected English development benchmark: 52 questions, including 48 answerable and four unanswerable.
+
+| Metric | V2 | V3 | V3.1 | V3.2 |
+|---|---:|---:|---:|---:|
+| Hit at rank 1 | 29/48 | 30/48 | 29/48 | 32/48 |
+| Hit within top 5 | 45/48 | 45/48 | 47/48 | 47/48 |
+| Complete canonical evidence bundle | 40/48 | 42/48 | 44/48 | 44/48 |
+| Mean canonical evidence recall | 88.89% | 90.62% | 95.14% | 95.14% |
+
+V3.2 top-five coverage is **97.92% retrieval coverage**, not answer accuracy. This benchmark has guided development and is not an untouched test. Equivalent supporting passages can be penalized by canonical-ID scoring.
+
+## Answer generation and current safeguards
+
+The returned V3.3 GPU experiment produced 104 raw answers. Its final answers used six source-field renderers, 41 excerpts, four guard refusals and one false refusal per model; base/LoRA final answers were identical on all 52 questions. Those outcomes do not establish a LoRA benefit.
+
+V3.4 replays the same raw outputs locally through revised postprocessing. It repairs known excerpt-selection and time-format failures while keeping the six renderers and guard outcomes unchanged. Most responses remain labelled excerpts; their completeness still requires review. See [evaluation details](docs/EVALUATION.md), [release status](docs/RELEASE_STATUS.md), and [methodology](docs/METHODOLOGY.md).
+
+## Validation and reproduction
 
 ```powershell
-python -m sibau.ingest --ocr
+python -m pip install -r requirements-test.txt
+python -m pytest tests -q
+python -m scripts.validate_index
+python -m training.train_lora --check-data
 ```
 
-This creates:
-- `index/chunks.jsonl`
-- `index/ingestion_report.json`
+The complete test suite includes API chat/history/feedback/streaming, database migration, index/benchmark consistency, postprocessing and UI feedback reruns. Tests use mock generation and synthetic retrieval; they do not run E5, BGE or Qwen.
 
-`--extract-tables` enables PyMuPDF table detection on local PDFs. It is slower, so only enable it if table extraction is needed:
+The saved-output replay reads local experiment archives, not models:
 
 ```powershell
-python -m sibau.ingest --ocr --extract-tables
+python -m evaluation.replay_postprocessing_v34
 ```
 
-**Review chunks before building embeddings.** OCR text should be checked carefully for amounts, dates, tables and policy clauses. The current fee structure and fee-refund policy have same-name human-checked TXT companions to avoid noisy OCR. The unofficial personal transcript file is deliberately excluded from the knowledge-base index and from the shareable project ZIP for privacy. Your original uploaded ZIP remains unchanged; keep any personal copy outside the project before sharing it.
+Original result and model-containing Colab ZIPs remain local. A clean source checkout can rerun postprocessing using the verified weight-free fixtures in `evaluation/frozen_generation_v33/`. Source release archives deliberately omit model weights, credentials, chat databases, local environments and historical personal report files.
 
-## 4. Build the retrieval index
+## Training
 
-For a quick offline development run with TF-IDF:
-
-```powershell
-$env:SIBAU_EMBED_BACKEND = "tfidf"
-python -m sibau.build_index
-```
-
-For the intended multilingual embedding model:
-
-```powershell
-$env:SIBAU_EMBED_BACKEND = "st"
-python -m sibau.build_index
-```
-
-The Sentence-Transformers model downloads on first use. The generated `index/meta.json` records which backend/model created the index; query-time loading uses that saved metadata.
-
-## 5. Run automated tests
-
-```powershell
-$env:SIBAU_EMBED_BACKEND = "tfidf"
-$env:SIBAU_LLM_BACKEND = "mock"
-pytest -q
-```
-
-These tests verify the sample/mock workflow. Passing tests do **not** prove that the real Qwen model or LoRA training works; see Results above.
-
-## 6. Run the application
-
-Start the backend in one terminal:
-
-```powershell
-uvicorn backend.main:app --reload --port 8000
-```
-
-Start the frontend in another terminal:
-
-```powershell
-streamlit run frontend/app.py
-```
-
-A real language model must be configured for real answer generation. The mock backend is for development/tests only.
-
-## 7. Fine-tuning, evaluation and the real model (Colab)
-
-Prepare the splits (already included in `data/qa/sft/`):
-
-```powershell
-python -m scripts.build_sft_data --qa data/qa/qa.jsonl
-```
-
-Training and the base-vs-fine-tuned comparison were run in a Colab notebook (`Untitled11.ipynb`, rename it to `notebooks/train_eval.ipynb`). The adapter is stored in Google Drive, not in this repository.
-
-To try the real model on Colab (GPU runtime):
+`training/train_lora.py` transcribes the ordinary-LoRA recipe used in the project notebook: FP32 base with FP16 AMP, r=16, alpha=32, dropout 0.05, seven projection modules, LR 1e-4, batch 1, accumulation 8, three epochs and completion-only loss at maximum 2,304 tokens. Run it only in Colab/GPU with a new output directory. The retained `training/train_qlora.py` is an alternative recipe and does not describe the original training run.
 
 ```python
-from google.colab import drive; drive.mount("/content/drive")
-!git clone https://github.com/ShardhaBatra/sibau-assistant-dl /content/sibau
-!pip install -q sentence-transformers pypdf pymupdf
-import os, sys
-sys.path.insert(0, "/content/sibau"); os.chdir("/content/sibau")
-os.environ["SIBAU_LLM_BACKEND"] = "hf"
-os.environ["SIBAU_EMBED_BACKEND"] = "st"
-os.environ["SIBAU_FT_ADAPTER"] = "/content/drive/MyDrive/sibau/adapter"
-import sibau.patches
-from sibau import pipeline
-print(pipeline.answer("How many courses can I withdraw from in a semester?", "D")["answer"])
+# GPU/Colab only; not part of local validation.
+# pip install -r requirements-train.txt
+# python -m training.train_lora --out models/new_lora_run
 ```
 
-End-to-end evaluation of modes A-D with the real retriever (Colab, after the environment variables above):
+The historical best checkpoint was checkpoint-170 with validation loss approximately 1.20576. That loss is not an accuracy score. The historical base commit was not recorded, so byte-identical retraining is not promised.
 
-```bash
-python -m evaluation.run_eval --modes A B C D
-```
+## Structure
 
-On a laptop without a GPU set `SIBAU_RERANK=0` before importing `sibau.patches`, or use the mock model (`SIBAU_LLM_BACKEND=mock`) to check retrieval and the interface only.
+`sibau/` contains ingestion, retrieval, prompts, generation and grounding. `backend/` and `frontend/` implement the application. `data/` and `index/` hold source/QA data and the frozen index. `training/`, `evaluation/`, `colab/` and `tests/` hold experimental code and checks. `docs/` records methodology, evidence and known limits.
 
-## Important document-version note
-
-Both the 2023 and 2024 examination-regulation documents are currently retained in the source/index set. The 2024 record says it applies from Summer 2024, while the 2023 document says Spring 2023. Review whether the 2023 copy should remain as historical reference or be excluded from active retrieval before final demonstration.
+Use original university sources and the relevant office to resolve dated or conflicting policies. Official document rights remain with their respective owners; this release does not grant a new license to university documents or model weights.

@@ -1,0 +1,56 @@
+English generation V3.2 review
+
+Material answer-generation defects remain; conditional GitHub publication readiness not met.
+
+104 unique model/question pairs, hashes and contexts verified against the prepared package.
+
+q005: Both models fail undergraduate admission total
+Fee schedule states Rs.128,000; base returns Rs.150,000 and even its displayed components sum to Rs.149,000. LoRA returns Rs.25,000, mixing an old mathematics-program table into general undergraduate fees.
+
+q004: Correct base total followed by unsupported waiver; LoRA omits total
+Base correctly lists Rs.128,000 and components, then invents a Rs.20,000 self-paying waiver. LoRA lists components without the required total and adds misleading source attribution.
+
+q249: LoRA invents emergency response times
+Context provides a 24-hour designated vehicle with driver. Five-minute, 15-minute and three-minute response times are absent from all supplied passages.
+
+q447: LoRA repetition and unsupported fee categories
+The policy supports full tuition waiver and 50% concessions on listed other fees. LoRA adds rental/streaming fee categories and repeats music-streaming-license-renewal fees until the 384-token cap.
+
+q041: Neither model correctly answers the full A-grade question
+The first supplied table says theory 93 and above, practical 46-50. Base answers with CGPA4.00 rather than percentage. LoRA says 93-100 and then more than93, excluding the boundary, and omits practical.
+
+q370: LoRA changes the source numerical relationship
+Source states 20/25 out of40/50, plus10outof20 practical. LoRA rewrites the first expression as20outof25.
+
+q282: Both confuse PhD progression with admissions
+Supplied postgraduate course-assessment passage specifies semester CGPA3.0 and probation/dropout. Both answer mostly with entrance eligibility; LoRA attributes2.2 to the PhD requirement.
+
+q266: Both omit retrieved admission rubric weights
+Retrieved rubric explicitly gives entrance exam50, essay25, interview25. Neither answer reports those weights.
+
+q421: Both invent annual QAC meeting frequency
+The QAC passage says at least one regular meeting without annual frequency. Annual frequencies in other supplied passages refer to different processes.
+
+q127: Raw LoRA invents a swimming pool; guard catches it
+No supplied passage explicitly mentions a swimming pool. Raw LoRA invents a50-meter pool and associated facilities. Final answer is replaced by the evidence guard.
+
+q132: Refusal regex misses semantically appropriate base abstention
+Base says the future tuition fee cannot be determined from the supplied context. is_refusal returnsFalse; raw_unanswerable_refusals=0 is not a valid semantic refusal count.
+
+q012: LoRA improves on base waiver category error
+LoRA states Rs.9,000 for self-paying BSCS with donor exception, matching the supplied fee schedule. Base quotes both categories then incorrectly selects Rs.49,400 for BSCS.
+
+q166: LoRA preserves practical-mark values better than base
+LoRA gives the practical numerical bands as marks and matching grade points; base incorrectly labels46-50 as percentages rather than marks outof50. LoRA source attribution still needs correction.
+
+Limitations:
+No overall factual accuracy percentage assigned: targeted evidence-backed review is not a completed independent rubric rating of all answers.
+Raw refusal regex misses at least the base q132 abstention.
+Resolved base revision is null, so original manifest does not pin the model commit.
+Development benchmark has been used for retrieval tuning; not independent test accuracy.
+
+Next fixes:
+Select contexts by requested program, policy phase and explicit document date; isolate fee schedules before composing financial answers.
+Use source-derived structured values for amounts and grade bands; validate relationships and totals, not numeral presence alone.
+Require supported source citations and concise answers; handle repetition and missing citations explicitly.
+Re-evaluate base and adapter equally; audit English training examples before deciding on retraining.

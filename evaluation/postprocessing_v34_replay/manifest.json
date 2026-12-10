@@ -1,0 +1,10 @@
+{
+  "results_archive_sha256": "bef96e0fd77dd96c6a0c97d1a30e96be5b487b2bc9ad8ba8e3e9dc02508d2167",
+  "baseline_package_manifest_sha256": "d1266340dfcb9db6806a178497b13e2c870f7601035bd94a3087a2cab3be455d",
+  "code_sha256": {
+    "sibau/grounding.py": "e7daf020f3f5e062dab544c3aab3590bb7c479c2ae3a38004c5766e5f3323a44",
+    "sibau/evidence_text.py": "747d75d0ace4f35696385bd9fb93cdcb280c257154b68aec1b4060a7837365ff",
+    "sibau/evidence_selection.py": "28767a0ff8d06c1247b9dc8878ae0f2296ed2a03b261203dfca97fdc6fa1b6a0",
+    "sibau/rag.py": "ec2388e6a71a1976151c1dd87f38d502464f466674cdd9ed2a46b5014df67486"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "rows_checked": 1190,
+  "model_snapshot": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "offline": true,
+  "seconds": 142.79,
+  "row_cosine_min": 0.9999996423721313,
+  "row_cosine_mean": 1.0,
+  "row_cosine_max": 1.0000004768371582,
+  "rows_below_0_99": 0,
+  "own_row_top1": 1190,
+  "max_absolute_difference": 0.0,
+  "lowest_similarity_rows": [
+    {
+      "id": "updated_prospectus_20_21-0039",
+      "cosine": 0.9999996423721313,
+      "best_stored_row_id": "updated_prospectus_20_21-0039"
+    },
+    {
+      "id": "siba_student_handbook_2020_21_updated-0301",
+      "cosine": 0.9999997019767761,
+      "best_stored_row_id": "siba_student_handbook_2020_21_updated-0301"
+    },
+    {
+      "id": "notification_of_committee_hec_policy_on_protection_against_sexual_harassment_in_heis-0002",
+      "cosine": 0.9999997615814209,
+      "best_stored_row_id": "notification_of_committee_hec_policy_on_protection_against_sexual_harassment_in_heis-0002"
+    },
+    {
+      "id": "annexure_c_schema_of_bs_ai-0005",
+      "cosine": 0.9999997615814209,
+      "best_stored_row_id": "annexure_c_schema_of_bs_ai-0005"
+    },
+    {
+      "id": "course_schema_bs_economics-0003",
+      "cosine": 0.9999997615814209,
+      "best_stored_row_id": "course_schema_bs_economics-0003"
+    },
+    {
+      "id": "examinationsregulations_2024-0010",
+      "cosine": 0.9999997615814209,
+      "best_stored_row_id": "examinationsregulations_2024-0010"
+    },
+    {
+      "id": "cse_course_schema-0005",
+      "cosine": 0.9999997615814209,
+      "best_stored_row_id": "cse_course_schema-0005"
+    },
+    {
+      "id": "siba_student_handbook_2020_21_updated-0309",
+      "cosine": 0.9999997615814209,
+      "best_stored_row_id": "siba_student_handbook_2020_21_updated-0309"
+    },
+    {
+      "id": "siba_student_handbook_2020_21_updated-0228",
+      "cosine": 0.9999997615814209,
+      "best_stored_row_id": "siba_student_handbook_2020_21_updated-0228"
+    },
+    {
+      "id": "quality_assurance_policy_of_sibau-0015",
+      "cosine": 0.9999998211860657,
+      "best_stored_row_id": "quality_assurance_policy_of_sibau-0015"
+    }
+  ],
+  "limitation": "Independent re-encoding verifies correspondence with the currently cached encoder, not provenance or policy correctness."
+}

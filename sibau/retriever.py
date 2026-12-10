@@ -1,4 +1,4 @@
-"""Embedding + vector search. Backends: sentence-transformers (real) or TF-IDF (tests/offline)."""
+"""Embedding + vector search. Backends: SentenceTransformers or TF-IDF."""
 import json
 import pickle
 from pathlib import Path
@@ -28,31 +28,56 @@ class Embedder:
     def fit(self, texts: list[str]):
         if self.backend == "tfidf":
             from sklearn.feature_extraction.text import TfidfVectorizer
-            self._tfidf = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, lowercase=True)
+            self._tfidf = TfidfVectorizer(
+                ngram_range=(1, 2),
+                sublinear_tf=True,
+                lowercase=True,
+                strip_accents="unicode",
+            )
             self._tfidf.fit(texts)
 
     def encode(self, texts: list[str], kind: str = "passage") -> np.ndarray:
         if self.backend == "tfidf":
-            m = self._tfidf.transform(texts)
-            arr = m.toarray().astype("float32")
-            n = np.linalg.norm(arr, axis=1, keepdims=True)
-            return arr / np.maximum(n, 1e-9)
+            if self._tfidf is None:
+                raise RuntimeError("TF-IDF embedder is not fitted or loaded.")
+            matrix = self._tfidf.transform(texts)
+            arr = matrix.toarray().astype("float32")
+            norms = np.linalg.norm(arr, axis=1, keepdims=True)
+            return arr / np.maximum(norms, 1e-9)
+
         if self.is_e5:
-            texts = [f"{kind}: {t}" for t in texts]
-        return np.asarray(self._load_st().encode(texts, normalize_embeddings=True,
-                                                 show_progress_bar=False), dtype="float32")
+            texts = [f"{kind}: {text}" for text in texts]
+        return np.asarray(
+            self._load_st().encode(
+                texts,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            ),
+            dtype="float32",
+        )
 
 
 class Retriever:
     def __init__(self, chunks: list[dict], matrix: np.ndarray, embedder: Embedder):
-        self.chunks, self.matrix, self.embedder = chunks, matrix, embedder
-        self.by_id = {c["id"]: c for c in chunks}
+        self.chunks = chunks
+        self.matrix = np.asarray(matrix, dtype="float32")
+        self.embedder = embedder
+        self.by_id = {chunk["id"]: chunk for chunk in chunks}
+        self._keyword_vectorizer = None
+        self._keyword_matrix = None
 
-    # ---- build / save / load -------------------------------------------
+        if len(self.chunks) != self.matrix.shape[0]:
+            raise ValueError(
+                f"Index mismatch: {len(self.chunks)} chunks but "
+                f"{self.matrix.shape[0]} embedding rows."
+            )
+        if len(self.by_id) != len(self.chunks):
+            raise ValueError("Duplicate chunk IDs found in the index.")
+
     @classmethod
     def build(cls, chunks: list[dict], embedder: Embedder | None = None):
         embedder = embedder or Embedder()
-        texts = [c["text"] for c in chunks]
+        texts = [c.get("text") or c.get("body") or "" for c in chunks]
         embedder.fit(texts)
         return cls(chunks, embedder.encode(texts, "passage"), embedder)
 
@@ -60,29 +85,45 @@ class Retriever:
         directory.mkdir(parents=True, exist_ok=True)
         np.save(directory / "embeddings.npy", self.matrix)
         with open(directory / "chunks.jsonl", "w", encoding="utf-8") as f:
-            for c in self.chunks:
-                f.write(json.dumps(c, ensure_ascii=False) + "\n")
+            for chunk in self.chunks:
+                f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
         meta = {"backend": self.embedder.backend, "model": self.embedder.model_name}
-        (directory / "meta.json").write_text(json.dumps(meta))
+        (directory / "meta.json").write_text(
+            json.dumps(meta, indent=2),
+            encoding="utf-8",
+        )
         if self.embedder.backend == "tfidf":
             with open(directory / "tfidf.pkl", "wb") as f:
                 pickle.dump(self.embedder._tfidf, f)
 
     @classmethod
     def load(cls, directory: Path = config.INDEX_DIR):
-        meta = json.loads((directory / "meta.json").read_text())
-        emb = Embedder(meta["backend"], meta["model"])
-        if meta["backend"] == "tfidf":
-            with open(directory / "tfidf.pkl", "rb") as f:
-                emb._tfidf = pickle.load(f)
-        chunks = [json.loads(l) for l in open(directory / "chunks.jsonl", encoding="utf-8")]
-        return cls(chunks, np.load(directory / "embeddings.npy"), emb)
+        directory = Path(directory)
+        required = ["meta.json", "chunks.jsonl", "embeddings.npy"]
+        missing = [name for name in required if not (directory / name).is_file()]
+        if missing:
+            raise FileNotFoundError(
+                f"Index is incomplete at {directory}. Missing: {', '.join(missing)}"
+            )
 
-    # ---- search ----------------------------------------------------------
-    def search(self, query: str, k: int | None = None, min_score: float | None = None) -> list[dict]:
-        k = k or config.TOP_K
-        min_score = config.MIN_SCORE if min_score is None else min_score
-        q = self.embedder.encode([query], "query")[0]
-        scores = self.matrix @ q
-        order = np.argsort(-scores)[:k]
-        return [{**self.chunks[i], "score": float(scores[i])} for i in order if scores[i] >= min_score]
+        meta = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
+        embedder = Embedder(meta["backend"], meta["model"])
+
+        if meta["backend"] == "tfidf":
+            tfidf_path = directory / "tfidf.pkl"
+            if not tfidf_path.is_file():
+                raise FileNotFoundError(f"Missing TF-IDF vocabulary: {tfidf_path}")
+            with open(tfidf_path, "rb") as f:
+                embedder._tfidf = pickle.load(f)
+
+        with open(directory / "chunks.jsonl", encoding="utf-8") as f:
+            chunks = [json.loads(line) for line in f if line.strip()]
+
+        matrix = np.load(directory / "embeddings.npy", mmap_mode=None)
+        return cls(chunks, matrix, embedder)
+
+    def search(self, query: str, k: int | None = None,
+               min_score: float | None = None) -> list[dict]:
+        """V2.1 hybrid search; no premature dense-score rejection."""
+        from .rag import retrieve
+        return retrieve(self, query, k=k, min_score=min_score)
