@@ -1,0 +1,28 @@
+{
+  "questions": 52,
+  "answerable": 48,
+  "unanswerable": 4,
+  "canonical_hit_at_1": 0.6041666666666666,
+  "canonical_hit_at_5": 0.9375,
+  "canonical_bundle_at_5": 0.8333333333333334,
+  "mean_canonical_recall_at_5": 0.8888888888888888,
+  "unanswerable_guard_refusals": 4,
+  "answerable_guard_refusals": 0,
+  "mean_latency_s": 49.880538461538464,
+  "no_canonical_hit": [
+    "q145",
+    "q142",
+    "q041"
+  ],
+  "incomplete_canonical_bundle": [
+    "q273",
+    "q268",
+    "q266",
+    "q226",
+    "q145",
+    "q142",
+    "q107",
+    "q041"
+  ],
+  "limitation": "canonical evidence-ID coverage and guard decisions, not generated-answer correctness; mappings are not exhaustive alternatives, and some bundles include supplementary passages."
+}

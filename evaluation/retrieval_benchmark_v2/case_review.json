@@ -1,0 +1,45 @@
+{
+  "scope": "Post-run content review of canonical-ID misses and incomplete bundles. The original benchmark scores remain unchanged; this review is not a second inflated accuracy score.",
+  "cases": {
+    "q273": {
+      "classification": "supplementary_mapped_passage_missing",
+      "evidence": ["postgraduate_rules_sukkur_iba_university-0008"],
+      "finding": "Retrieved passage includes education, credit hours, thesis, CGPA, recognized institution, entry test threshold, interview and research proposal. Missing -0009 adds interview/proposal details beyond the reference's core facts."
+    },
+    "q268": {
+      "classification": "continuation_missing_core_eligibility_present",
+      "evidence": ["postgraduate_rules_sukkur_iba_university-0004"],
+      "finding": "Core Master's eligibility is present. Mapped continuation -0005 is missing. The retrieved table also mentions an alternative transcript-assessment route under MS Mathematics; do not generalize a program-specific table row to all Master's applicants."
+    },
+    "q266": {
+      "classification": "reference_fact_gap_in_candidate_stage",
+      "evidence": ["postgraduate_rules_sukkur_iba_university-0004", "postgraduate_rules_sukkur_iba_university-0007"],
+      "finding": "Four admission parameters are retrieved, but the Master's rubric -0033 with 50 entrance / 25 essay / 25 interview weights is absent from both the candidate union and final five. Related-section/rubric retrieval is the clearest next context fix."
+    },
+    "q226": {
+      "classification": "core_answer_present_supplementary_reference_facts_missing",
+      "evidence": ["siba_student_handbook_2020_21_updated-0304"],
+      "finding": "Silence hours 11 p.m.-6 a.m. are present. The reference's extra common-room locking and table-tennis restrictions require -0306/-0307, neither returned. Score the core silence-hours answer separately from those optional details."
+    },
+    "q145": {
+      "classification": "alternate_program_evidence_and_conflicting_test_language",
+      "evidence": ["siba_student_handbook_2020_21_updated-0012", "siba_student_handbook_2020_21_updated-0120", "siba_student_handbook_2020_21_updated-0169"],
+      "finding": "Expected Management Science passage -0010 is missing. Electrical Engineering passage -0012 has the same 18 years / thesis / 70% or 3.0 / GAT-General 60% or SIBA test conditions. Higher-ranked passages use subject-test language. Core evidence is available, but program scope and conflicting test descriptions must be preserved."
+    },
+    "q142": {
+      "classification": "equivalent_facts_different_document",
+      "evidence": ["updated_prospectus_20_21-0219", "updated_prospectus_20_21-0220"],
+      "finding": "The expected handbook -0009 is absent, but prospectus passages state the same two-year MBA criteria: 16 years, any field, HEC-recognized institution, 60% or 2.2 CGPA. A correct answer should attribute these facts to the retrieved prospectus."
+    },
+    "q107": {
+      "classification": "equivalent_conflicting_provision_different_document",
+      "evidence": ["examinationsregulations_2024-0029", "examinationsregulations_2024-0030", "updated_prospectus_20_21-0243"],
+      "finding": "The two mapped regulations are present. Expected Student Resources -0013 is absent, but the prospectus states the same permanent-expulsion/no-readmission provision. The policy conflict is available; source attribution must follow the retrieved document."
+    },
+    "q041": {
+      "classification": "core_theory_grade_present_practical_band_missing",
+      "evidence": ["updated_prospectus_20_21-0234", "siba_student_handbook_2020_21_updated-0271"],
+      "finding": "Expected combined Student Resources grading table -0003 is absent. Other retrieved tables support A = 93-100 and 4.00. The reference's practical A band 46-50 is absent. The first ranked passage concerns merit positions, showing room to improve ranking and table context selection."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "question": "How much was the tuition fee in 2020?",
+  "chunk_id": "siba_student_handbook_2020_21_updated-0277",
+  "guard_result": null,
+  "expected": "refuse unrelated degree/affidavit fees",
+  "scope": "Direct guard probe; not an end-to-end retrieval result"
+}

@@ -1,0 +1,23 @@
+{
+  "complete_tests": {
+    "exit_code": 0,
+    "summary": [
+      "67 passed in 6.55s"
+    ]
+  },
+  "weight_free_replay": {
+    "exit_code": 0,
+    "summary": [
+      "Review files: D:\\sibau-assistant-dl\\.runtime\\release_check_7lzg0zj1\\evaluation\\postprocessing_v34_replay"
+    ]
+  },
+  "training_data": {
+    "exit_code": 0,
+    "summary": [
+      "{\"train_examples\": 678, \"validation_examples\": 96, \"model_loaded\": false}"
+    ]
+  },
+  "isolated_source_snapshot": true,
+  "model_inference": false,
+  "weights_or_database_included": false
+}

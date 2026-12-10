@@ -1,0 +1,233 @@
+{
+  "index": {
+    "expected_chunks": 1190,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "sha256": {
+      "chunks.jsonl": "78e50adb7e31210acb5cc8cb1fe9898acc35fc278e570da2abf863104842084c",
+      "embeddings.npy": "17967dc020620bd40faede923368a8988a412fdab6c7791f15957542c1ecdbfd",
+      "meta.json": "7bdf325ff44679d4f65c5a1a60bdc6f6167502d298ad6f0e8fc286f318e83547"
+    },
+    "note": "Current 1,190-chunk evidence; see versioned English benchmark for qualified references."
+  },
+  "questions": {
+    "q408": [
+      "updated_prospectus_20_21-0286"
+    ],
+    "q447": [
+      "hec_policy_for_students_with_disabilities-0017"
+    ],
+    "q396": [
+      "updated_prospectus_20_21-0258"
+    ],
+    "q456": [
+      "hec_policy_for_students_with_disabilities-0033"
+    ],
+    "q435": [
+      "quality_assurance_policy_of_sibau-0035",
+      "quality_assurance_policy_of_sibau-0041"
+    ],
+    "q358": [
+      "updated_prospectus_20_21-0230"
+    ],
+    "q354": [
+      "updated_prospectus_20_21-0229"
+    ],
+    "q360": [
+      "updated_prospectus_20_21-0220"
+    ],
+    "q421": [
+      "quality_assurance_policy_of_sibau-0013"
+    ],
+    "q365": [
+      "updated_prospectus_20_21-0234"
+    ],
+    "q329": [
+      "updated_prospectus_20_21-0008"
+    ],
+    "q334": [
+      "updated_prospectus_20_21-0014",
+      "updated_prospectus_20_21-0290"
+    ],
+    "q339": [
+      "updated_prospectus_20_21-0017"
+    ],
+    "q370": [
+      "updated_prospectus_20_21-0236"
+    ],
+    "q345": [
+      "updated_prospectus_20_21-0013",
+      "updated_prospectus_20_21-0232"
+    ],
+    "q356": [
+      "updated_prospectus_20_21-0230",
+      "examinationsregulations_2024-0048"
+    ],
+    "q273": [
+      "postgraduate_rules_sukkur_iba_university-0008",
+      "postgraduate_rules_sukkur_iba_university-0009"
+    ],
+    "q268": [
+      "postgraduate_rules_sukkur_iba_university-0004",
+      "postgraduate_rules_sukkur_iba_university-0005"
+    ],
+    "q284": [
+      "postgraduate_rules_sukkur_iba_university-0022"
+    ],
+    "q266": [
+      "postgraduate_rules_sukkur_iba_university-0004",
+      "postgraduate_rules_sukkur_iba_university-0007",
+      "postgraduate_rules_sukkur_iba_university-0033"
+    ],
+    "q321": [
+      "harassment_policy_revised_2025_protection_against_sexual_harassment_in_heis-0000",
+      "harassment_policy_revised_2025_protection_against_sexual_harassment_in_heis-0001"
+    ],
+    "q282": [
+      "postgraduate_rules_sukkur_iba_university-0017"
+    ],
+    "q255": [
+      "siba_student_handbook_2020_21_updated-0004"
+    ],
+    "q226": [
+      "siba_student_handbook_2020_21_updated-0304",
+      "siba_student_handbook_2020_21_updated-0306",
+      "siba_student_handbook_2020_21_updated-0307"
+    ],
+    "q202": [
+      "siba_student_handbook_2020_21_updated-0291"
+    ],
+    "q166": [
+      "siba_student_handbook_2020_21_updated-0272"
+    ],
+    "q249": [
+      "siba_student_handbook_2020_21_updated-0313"
+    ],
+    "q145": [
+      "siba_student_handbook_2020_21_updated-0010"
+    ],
+    "q152": [
+      "siba_student_handbook_2020_21_updated-0268"
+    ],
+    "q155": [
+      "siba_student_handbook_2020_21_updated-0272"
+    ],
+    "q186": [
+      "siba_student_handbook_2020_21_updated-0278"
+    ],
+    "q200": [
+      "siba_student_handbook_2020_21_updated-0291",
+      "siba_student_handbook_2020_21_updated-0292"
+    ],
+    "q142": [
+      "siba_student_handbook_2020_21_updated-0009"
+    ],
+    "q120": [
+      "examinationsregulations_2024-0051",
+      "updated_degree_form-0004"
+    ],
+    "q157": [
+      "siba_student_handbook_2020_21_updated-0272"
+    ],
+    "q121": [
+      "examinationsregulations_2024-0051",
+      "updated_degree_form-0004"
+    ],
+    "q107": [
+      "examinationsregulations_2024-0029",
+      "examinationsregulations_2024-0030",
+      "student_resources_sukkur_iba_university-0013"
+    ],
+    "q099": [
+      "examinationsregulations_2024-0062"
+    ],
+    "q077": [
+      "examinationsregulations_2024-0007",
+      "examinationsregulations_2024-0015"
+    ],
+    "q062": [
+      "examinationsregulations_2024-0026"
+    ],
+    "q061": [
+      "student_resources_sukkur_iba_university-0014"
+    ],
+    "q087": [
+      "examinationsregulations_2024-0009",
+      "postgraduate_rules_sukkur_iba_university-0022"
+    ],
+    "q041": [
+      "student_resources_sukkur_iba_university-0003"
+    ],
+    "q040": [
+      "student_resources_sukkur_iba_university-0003"
+    ],
+    "q035": [
+      "siba_student_fee_refund_policy-0010"
+    ],
+    "q012": [
+      "fee_structure_main_campus_2025_26-0001"
+    ],
+    "q005": [
+      "fee_structure_main_campus_2025_26-0001"
+    ],
+    "q004": [
+      "fee_structure_main_campus_2025_26-0001"
+    ]
+  },
+  "evidence_body_sha256": {
+    "updated_prospectus_20_21-0286": "d8b0634ff350be037ed2ff75ddccbd8f0b2f8be7deda07b1d818ea3ee716c4dc",
+    "hec_policy_for_students_with_disabilities-0017": "d8f95cb1b9e7da736dce2295ec26c97ce77f8276a9c600447f315ad184b33180",
+    "updated_prospectus_20_21-0258": "4c015a2fb4873b3ee9c924e1b09434424cc0ccec41ce9dcb68b20b28e77d08fc",
+    "hec_policy_for_students_with_disabilities-0033": "36cd16384471846b4d848ee9e012ab47939cab616789269a86539a2239037bc7",
+    "quality_assurance_policy_of_sibau-0035": "d5960d6155074b552406db311938319a8a932fc58f149275aa8466c3bb45701c",
+    "quality_assurance_policy_of_sibau-0041": "3be477987ff9299dfa63a01fabc1bf5ddacd9075952e32e00b5caf66b9002105",
+    "updated_prospectus_20_21-0230": "ece2337dd92aa35dde0a1929c2ff193efd380006ce67d37500b8a52ffb49c871",
+    "updated_prospectus_20_21-0229": "7615ac5f644a321cc59c2ea123f20be0cadb1d02a706230a8989548d51a5861f",
+    "updated_prospectus_20_21-0220": "bb3f2642a82e43d22b152e4e5be698bc8119c375a96e638b193c359f2182909d",
+    "quality_assurance_policy_of_sibau-0013": "1c20a7aa37f8a9a7087fe08fc9d87fbef551e9eda1c3fc99cbfa0483ff0a372b",
+    "updated_prospectus_20_21-0234": "1f879fe46c1cf2c86a51ce7a047a696aecfb1a0f2d2232a53f81deea434aa85d",
+    "updated_prospectus_20_21-0008": "67a9163e41fcc902057ab420aa71ea31dc3c34f6b1ecfa2d099abb831c1d1da0",
+    "updated_prospectus_20_21-0014": "6cfa24e20678903918831c823bf7e6f63e0a98334add5f96f61c9d7f5db8b4e5",
+    "updated_prospectus_20_21-0290": "173ebc99ba3dda6c6880eeaaad7ef7711c61cfc80faa7afbd0eb9614db431f82",
+    "updated_prospectus_20_21-0017": "320925308631a6e9a0b6669509a78114aebd4f3a8818c5ab7e973cc2c8bf997e",
+    "updated_prospectus_20_21-0236": "22e1eb9d3f9f0f2f9c49b75a134b01c1dfabc20e2263b050117b3eccc54cfca3",
+    "updated_prospectus_20_21-0013": "918b7643cdd088329f79b5bc6be9be963ded94bf848e32325e15e7eb9316f022",
+    "updated_prospectus_20_21-0232": "034763aaf564b78e59de293e5dec94c76c93cbc3243dd48067c873f1aa454630",
+    "examinationsregulations_2024-0048": "f26f48ef70d1d1a180a85fb41684840831d3a34bed0752ca598f1de53f51b11b",
+    "postgraduate_rules_sukkur_iba_university-0008": "32f6bca021bff93d232162bbb02505a00647d79fb0a7ec543cef7b5054209d1a",
+    "postgraduate_rules_sukkur_iba_university-0009": "cce99559a1bf3145dbb1b394381c32504062befa8bfbdb43dff4eafbc926f312",
+    "postgraduate_rules_sukkur_iba_university-0004": "da3122aabda32d1914a6b252d78bb419ea6f640c12c650ba05358f76468be995",
+    "postgraduate_rules_sukkur_iba_university-0005": "b71ba0eff0230360837e4c6ed65037aa9286fe2bf84a99050f3045b6093ea4b8",
+    "postgraduate_rules_sukkur_iba_university-0022": "3a73b2d5bbe1cf61afd51866049f8f81d82f37454dd6215a791512466fc0aa5f",
+    "postgraduate_rules_sukkur_iba_university-0007": "80252caa789dace78ab97fc3ef8114d712778d825e1b09b3c9ba0a7df5eb3d71",
+    "postgraduate_rules_sukkur_iba_university-0033": "b3016f40f7054d84acfcb16fbb1cbee071d044c41f13f3e1c8e8762cbdbd5e65",
+    "harassment_policy_revised_2025_protection_against_sexual_harassment_in_heis-0000": "0b5ad6341fc13579439592b72f3864da1b8eb704b965def2dd24d556906adb7c",
+    "harassment_policy_revised_2025_protection_against_sexual_harassment_in_heis-0001": "e935170e65361feb06333b608ef6b3ba6ad7c3758e70c8823e27cfaf0acb15e3",
+    "postgraduate_rules_sukkur_iba_university-0017": "cc77cb001fdbc7ef8a71f2d24273cd917b1a2afbde4d661aeff15aec9b1badcc",
+    "siba_student_handbook_2020_21_updated-0004": "a859b1efc8bb45eb0b45f59ec89ef9e06be9f988abc76c616e4f79eba4527391",
+    "siba_student_handbook_2020_21_updated-0304": "b50dbaf3b38633a63c6095521f75db5148dd9ac911651c1e6a57b691638c44c0",
+    "siba_student_handbook_2020_21_updated-0306": "34edc78e6d62066d46f93f2d0ef82d9da4298a014948c0a2f531021ae5e12edb",
+    "siba_student_handbook_2020_21_updated-0307": "f4a55b75c1e2407b7dc951d3b66f2a98dc31f81e4e1b27a1d921ad72990ed5cd",
+    "siba_student_handbook_2020_21_updated-0291": "d531fa3d1e5d7c0d99b422dd1c46ab0b512310e8ab3db9c01b2de4a270d1634f",
+    "siba_student_handbook_2020_21_updated-0272": "79fd95e8db1365e624dd011b3a634f33a7c45fabb8303da9c6128779141ed219",
+    "siba_student_handbook_2020_21_updated-0313": "5677f5215632b18cefccd724bc9400662594d5caa53670015390c4786c7b128e",
+    "siba_student_handbook_2020_21_updated-0010": "390af78e2de00e3002d447cf248c54b7c9fda2141aad26f256b4ed012a7281d0",
+    "siba_student_handbook_2020_21_updated-0268": "ade437a759b6c7fbf98a8b7af2858e71b53970fe0244332b56fccfcde33ddaf4",
+    "siba_student_handbook_2020_21_updated-0278": "a5b391ddb25001645346685c963520e98d8a0fdb4c6cdfdce2b3c590975a6b17",
+    "siba_student_handbook_2020_21_updated-0292": "9efcde399340aec41ed06246864500290d36f729a9055822912cf8181259d426",
+    "siba_student_handbook_2020_21_updated-0009": "38cf31a9ac1b3c286e50bb8ae27f192a2c2c55a0254867b4d373bbf7568455de",
+    "examinationsregulations_2024-0051": "d5dc1729eb294c43f2c47921d43c45689ee7d1f4ca337ba5a9c33a1ef2bfa48e",
+    "updated_degree_form-0004": "1e80026aae60984da613f576d07b2463b060aa706ee9f413d8612d164a827e1c",
+    "examinationsregulations_2024-0029": "fc26eb148dd4dc331615561467ecfe0707a59330dabc15e364c599a149c6d652",
+    "examinationsregulations_2024-0030": "ea440faeaf25d21b2354e835a459f256dcee216dce10d4a2a35db3e14ad23801",
+    "student_resources_sukkur_iba_university-0013": "8c3946a2923bde7c03ab1c1897f823422dce49555cdebc4fec9d2086289380bd",
+    "examinationsregulations_2024-0062": "366659a8bafa62eeb4ec50d329da78483cb7aebb1ee0260d544bf34a3692b3f2",
+    "examinationsregulations_2024-0007": "308886d490e859984ffb08b28376df4ebae9fb82695c4e74a36678384e69ac32",
+    "examinationsregulations_2024-0015": "98b67c8eb78e55e5c83f0d5f1492ca84797050403d34e238cf9a8f5a16d7fc6b",
+    "examinationsregulations_2024-0026": "a4d0a73c4d8dfd5160a08cf91cba0dfe317ef8d3e8d6d6bc38f3c029ab02a902",
+    "student_resources_sukkur_iba_university-0014": "b4cab79fac8bc9446c9405e7869b6d5a1c98230694e2ccfe8ff8e5f10b00b2ab",
+    "examinationsregulations_2024-0009": "bfc4f74febeacb9d44b91fd7d28e3510af1a44f087f3ac926dff2939dcf1ae4f",
+    "student_resources_sukkur_iba_university-0003": "5a6c04f4b1bf6f388ae46709d1ba8a1cd84c100533e6edb1fc9a95db88d0d316",
+    "siba_student_fee_refund_policy-0010": "c73c7db1ead4d04fba7e11f95f59eca1ed0bb4750d90a2eb1d4440f546034b98",
+    "fee_structure_main_campus_2025_26-0001": "fc9163f02f9d912ebedbec1db3fd50502c43b1517f2742c6d8907d2d2741000a"
+  }
+}

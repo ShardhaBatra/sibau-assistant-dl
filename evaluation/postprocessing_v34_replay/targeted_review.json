@@ -1,0 +1,15 @@
+{
+  "scope": "Targeted checks of the identified defects in saved V3.3 outputs after V3.4 postprocessing replay.",
+  "checks": {
+    "phd_anchor_and_continuation_restored": true,
+    "disability_fee_clause_kept_complete": true,
+    "hostel_clock_answer_preserved": true,
+    "accreditation_false_refusal_removed": true,
+    "medical_response_time_not_in_final": true,
+    "summer_refund_exception_kept": true,
+    "both_attendance_provisions_kept": true,
+    "undergraduate_documents_not_graduation_requirement": true,
+    "qac_composition_not_invented_frequency": true
+  },
+  "limits": "Not a full factual accuracy rating. Most outputs remain source excerpts. No saved raw output qualified for literal citation recovery; that path is verified by independent synthetic tests."
+}

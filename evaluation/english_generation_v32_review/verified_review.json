@@ -1,0 +1,246 @@
+{
+  "status": "Material answer-generation defects remain; conditional GitHub publication readiness not met.",
+  "integrity": "104 unique model/question pairs, hashes and contexts verified against the prepared package.",
+  "results_archive_sha256": "35299632e2fd2da70ac11812f73157c6d14689475bd7d7978ab5aa83dd98a552",
+  "diagnostic_summary": {
+    "base_rag": {
+      "questions": 52,
+      "raw_answerable_refusals": 0,
+      "raw_unanswerable_refusals": 0,
+      "guarded_answerable_refusals": 0,
+      "guarded_unanswerable_refusals": 4,
+      "guard_overrides": 4,
+      "token_limit_reached": 0,
+      "answers_with_invalid_citation_labels": 0,
+      "answers_with_numeric_warnings": 11,
+      "mean_generation_s": 4.434
+    },
+    "lora_rag": {
+      "questions": 52,
+      "raw_answerable_refusals": 0,
+      "raw_unanswerable_refusals": 0,
+      "guarded_answerable_refusals": 0,
+      "guarded_unanswerable_refusals": 4,
+      "guard_overrides": 4,
+      "token_limit_reached": 1,
+      "answers_with_invalid_citation_labels": 0,
+      "answers_with_numeric_warnings": 12,
+      "mean_generation_s": 7.615
+    },
+    "accuracy": "Pending evidence-based human rating; diagnostic flags are not correctness scores.",
+    "scope": "52 English development/regression questions; not an untouched test."
+  },
+  "citation_presence_counts": {
+    "base_rag": 1,
+    "lora_rag": 0
+  },
+  "findings": [
+    {
+      "id": "q005",
+      "finding": "Both models fail undergraduate admission total",
+      "assessment": "Fee schedule states Rs.128,000; base returns Rs.150,000 and even its displayed components sum to Rs.149,000. LoRA returns Rs.25,000, mixing an old mathematics-program table into general undergraduate fees.",
+      "question": "What is the total admission cost for BS students?",
+      "base_answer": "The total admission cost for BS students according to the provided context includes:\n\n- Admission Fee: Rs. 20,000\n- Tuition Fee: Rs. 106,000\n- Development Fee, Exam Material Fee, Lab Cum Library Fee, SISC Contribution, and Page/Spider Charges: Rs. 22,000 + Rs. 1,000 = Rs. 23,000\n\nTotal Admission Cost for BS Students: Rs. 20,000 + Rs. 106,000 + Rs. 23,000 = Rs. 150,000",
+      "lora_answer": "According to Prospectus 2020-21, the subsequent semester fee for a bachelor's program is Rs. 23,000, so the total admission cost is Rs. 25,000. The main campus prospectus says it is Rs. 22,000, so please confirm with the relevant office.",
+      "retrieved_ids": [
+        "fee_structure_main_campus_2025_26-0001",
+        "updated_prospectus_20_21-0270",
+        "fee_structure_main_campus_2025_26-0002",
+        "updated_prospectus_20_21-0271",
+        "fee_structure_main_campus_2025_26-0004"
+      ]
+    },
+    {
+      "id": "q004",
+      "finding": "Correct base total followed by unsupported waiver; LoRA omits total",
+      "assessment": "Base correctly lists Rs.128,000 and components, then invents a Rs.20,000 self-paying waiver. LoRA lists components without the required total and adds misleading source attribution.",
+      "question": "How much do I have to pay in total at the time of admission in an undergraduate program?",
+      "base_answer": "At the time of admission, you would need to pay a total of Rs. 128,000 for an undergraduate program. This includes:\n\n- Admission Fee: Rs. 20,000\n- Tuition Fee: Rs. 106,000\n- Library Security (Refundable): Rs. 2,000\n\nThe remaining amount of Rs. 20,000 was waived due to being a self-paying student.",
+      "lora_answer": "According to Prospectus 2020-21, the total fees at the time of admission include the Admission Fee of Rs. 20,000, tuition fees of Rs. 106,000, development fee, exam material fee, lab cum library fee, SISC contribution and page/spider charges, which were previously separate items. The Prospectus 2025-26 lists these components under the 'Tuition Fee' category, so please confirm with your department.",
+      "retrieved_ids": [
+        "fee_structure_main_campus_2025_26-0001",
+        "fee_structure_main_campus_2025_26-0002",
+        "updated_prospectus_20_21-0049",
+        "fee_structure_main_campus_2025_26-0003",
+        "fee_structure_main_campus_2025_26-0004"
+      ]
+    },
+    {
+      "id": "q249",
+      "finding": "LoRA invents emergency response times",
+      "assessment": "Context provides a 24-hour designated vehicle with driver. Five-minute, 15-minute and three-minute response times are absent from all supplied passages.",
+      "question": "What emergency medical help is available for students?",
+      "base_answer": "According to the provided context, Sukkur IBA University offers emergency medical services through a designated vehicle with a driver available 24 hours a day. This vehicle is stationed at the campus and can transport students for medical treatment if needed.",
+      "lora_answer": "According to Prospectus 2020-21, 24-hour medical help is arranged through a designated vehicle with a driver, which can reach the campus within five minutes. The ambulance arrives within 15 minutes during normal traffic and within three minutes in emergencies.",
+      "retrieved_ids": [
+        "siba_student_handbook_2020_21_updated-0313",
+        "siba_student_handbook_2020_21_updated-0362",
+        "siba_student_handbook_2020_21_updated-0003",
+        "hec_policy_for_students_with_disabilities-0017",
+        "siba_student_handbook_2020_21_updated-0195"
+      ]
+    },
+    {
+      "id": "q447",
+      "finding": "LoRA repetition and unsupported fee categories",
+      "assessment": "The policy supports full tuition waiver and 50% concessions on listed other fees. LoRA adds rental/streaming fee categories and repeats music-streaming-license-renewal fees until the 384-token cap.",
+      "question": "What fee concessions are given to students with disabilities?",
+      "base_answer": "According to the HEC Policy for Students with Disabilities, page 9, students with disabilities are eligible for:\n\n- Full tuition fee waiver\n- 50% concession on other fee components such as Admission Fee, Registration Fee, Library Security Fee, Examination Fee etc.",
+      "lora_answer": "According to the HEC policy adopted by Sukkur IBA University, tuition fees are waived completely and 50% concession is allowed on other fee components like Admission Fee, Registration Fee, Library Security Fee, Examination Fee, Library Membership Fee, Library Fine Fee, Library Loan Fee, Library Renewal Fee, Library Late Fee, Library Computer Fee, Library Media Center Fee, Library Multimedia Fee, Library Video Rental Fee, Library DVD Rental Fee, Library CD Rental Fee, Library Music Rental Fee, Library Music Download Fee, Library Music Streaming Fee, Library Music Streaming Subscription Fee, Library Music Streaming License Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee, Library Music Streaming License Renewal Fee",
+      "retrieved_ids": [
+        "hec_policy_for_students_with_disabilities-0033",
+        "hec_policy_for_students_with_disabilities-0017",
+        "hec_policy_for_students_with_disabilities-0019",
+        "hec_policy_for_students_with_disabilities-0025",
+        "hec_policy_for_students_with_disabilities-0024"
+      ]
+    },
+    {
+      "id": "q041",
+      "finding": "Neither model correctly answers the full A-grade question",
+      "assessment": "The first supplied table says theory 93 and above, practical 46-50. Base answers with CGPA4.00 rather than percentage. LoRA says 93-100 and then more than93, excluding the boundary, and omits practical.",
+      "question": "What percentage do I need for an A grade?",
+      "base_answer": "According to the provided context, to achieve an A grade, a student needs a cumulative grade point average (CGPA) of 4.00. This can be found in the \"Grading Policy\" section of the Sukkur IBA University's Student Resources document, specifically on page 1.",
+      "lora_answer": "According to Prospectus 2020-21, an A is 93-100%, which means more than 93%. An A- is 87-92%, so between 87 and 92.",
+      "retrieved_ids": [
+        "student_resources_sukkur_iba_university-0003",
+        "updated_prospectus_20_21-0235",
+        "updated_prospectus_20_21-0234",
+        "siba_student_handbook_2020_21_updated-0271",
+        "siba_student_handbook_2020_21_updated-0273"
+      ]
+    },
+    {
+      "id": "q370",
+      "finding": "LoRA changes the source numerical relationship",
+      "assessment": "Source states 20/25 out of40/50, plus10outof20 practical. LoRA rewrites the first expression as20outof25.",
+      "question": "What is the 50% marks rule in the final examination at Sukkur IBA?",
+      "base_answer": "According to the context, the 50% marks rule in the final examination at Sukkur IBA requires that students must achieve at least 50% marks in order to pass the exam. This applies to both the theoretical examination and the final viva/vocale/practical examination. If a student fails in the theoretical examination, they may still pass the practical examination, but they would need to repeat the entire course (theoretical and practical) due to failing the first part of the assessment. Additionally, if a student passes the theoretical examination but fails the practical examination, they would also need to repeat the entire course.",
+      "lora_answer": "According to Prospectus 2020-21, the 50% marks rule applies to every course at Sukkur IBA. The minimum required is 20 out of 25 in the final examination and 10 out of 20 in the final viva/voce/practical. If a student fails the theory exam and passes the practical, the student repeats the entire course (theory and practical); if a student passes the theory and fails the practical, the student also repeats the entire course.",
+      "retrieved_ids": [
+        "updated_prospectus_20_21-0236",
+        "siba_student_handbook_2020_21_updated-0008",
+        "siba_student_handbook_2020_21_updated-0203",
+        "siba_student_handbook_2020_21_updated-0033",
+        "updated_prospectus_20_21-0220"
+      ]
+    },
+    {
+      "id": "q282",
+      "finding": "Both confuse PhD progression with admissions",
+      "assessment": "Supplied postgraduate course-assessment passage specifies semester CGPA3.0 and probation/dropout. Both answer mostly with entrance eligibility; LoRA attributes2.2 to the PhD requirement.",
+      "question": "What is the CGPA requirement for PhD scholars?",
+      "base_answer": "According to the provided context, the CGPA requirement for PhD scholars is:\n\n- Minimum of 3.0 or 70% CGPA from the HEC recognized university/institution.\n- Candidates must have 18 years of education (MS/M.Phil/MBA) with a thesis in relevant fields.\n- They must pass an international subject GRE/NTS (GAT-Subjective) subject test.\n- They must appear in the Sukkur IBA University Admission test for PhD.\n\nThe CGPA requirement is explicitly stated as \"minimum of 3.0\" or \"70%\" CGPA from the HEC recognized university/institution. There is no mention of a specific cumulative GPA requirement beyond this threshold.",
+      "lora_answer": "According to the 2020-21 Student Handbook, the candidate must have an HEC recognized MS/M.Phil with a thesis, a minimum CGPA of 70% (or 3.0), and pass the International Subject GRE/NTS/GAT-Subjective test. The 2021 Prospectus says the same except it adds that the candidate must appear in the Sukkur IBA University Admission test, which is similar to the General and Subjective sections of the GRE. The 2021 Postgraduate Rules say the minimum CGPA is 2.2, so please confirm the current rule.",
+      "retrieved_ids": [
+        "siba_student_handbook_2020_21_updated-0120",
+        "postgraduate_rules_sukkur_iba_university-0017",
+        "siba_student_handbook_2020_21_updated-0169",
+        "updated_prospectus_20_21-0241",
+        "postgraduate_rules_sukkur_iba_university-0012"
+      ]
+    },
+    {
+      "id": "q266",
+      "finding": "Both omit retrieved admission rubric weights",
+      "assessment": "Retrieved rubric explicitly gives entrance exam50, essay25, interview25. Neither answer reports those weights.",
+      "question": "How is admission decided for Master's programs at Sukkur IBA?",
+      "base_answer": "According to the context, admission decisions for Master's programs at Sukkur IBA University are made based on several factors:\n\n1. **Academic Eligibility**: Candidates must meet the educational requirements of completing a bachelor's degree within 16 years, including obtaining at least 130 credit hours, after passing HSSC/F.A/FSC/GCE O/L/GCE A/L, or its equivalent.\n\n2. **Performance in Entrance Exam**: Candidates' performance in the SIBA Testing Service (STS)/National Testing Service General Ability Test (NTS-GAT) or another recognized test is considered.\n\n3. **Interview Performance**: An assessment of candidates' interview performance is conducted.\n\n4. **Essay Writing**: The quality of essays submitted during the application process is also evaluated.\n\nThe context specifies that in certain exceptional cases, where candidates hold a 2-year bachelor's degree and 2-3 years master's degree equivalent to 16 years of bachelor's degree, the admission committee may consider the transcripts before making a decision.\n\nAdditionally, there is mention of specific qualifications for Master's programs like M.Phil, ME in Electrical/Electronics Engineering, and M.Ed degrees, but these details are not explicitly outlined in the given text.",
+      "lora_answer": "According to the Postgraduate Rules, candidates must meet Academic Eligibility (16 years of education with four years of a bachelor's degree from an HEC recognized institution), perform well in the STS/GAT exam, pass the interview and write an essay. The Admission Committee may consider transcripts if the candidate has a 2-year bachelor's degree and 2-3 years of master's work. The Admission Handbook says candidates must appear in the aptitude test and qualify it before going to the group discussion and interview.",
+      "retrieved_ids": [
+        "postgraduate_rules_sukkur_iba_university-0004",
+        "postgraduate_rules_sukkur_iba_university-0033",
+        "postgraduate_rules_sukkur_iba_university-0005",
+        "siba_student_handbook_2020_21_updated-0018",
+        "updated_prospectus_20_21-0227"
+      ]
+    },
+    {
+      "id": "q421",
+      "finding": "Both invent annual QAC meeting frequency",
+      "assessment": "The QAC passage says at least one regular meeting without annual frequency. Annual frequencies in other supplied passages refer to different processes.",
+      "question": "Who is on the Quality Assurance Committee (QAC) of Sukkur IBA University?",
+      "base_answer": "According to the Quality Assurance Policy of SIBAU, the Quality Assurance Committee (QAC) shall consist of representatives from all departments, including Directors of Colleges (RCOs), Program Coordinators, Registrars, and Directors of Quality Enhancement and Compliance (Director-QEC). These committee members will actively participate in educational enhancement activities and serve as focal points for their respective departments. At least one regular QAC meeting will be held annually to discuss and coordinate various quality assurance initiatives within the university.",
+      "lora_answer": "According to the Quality Assurance Policy (Revised 2025), the QAC must include representatives from each department, including HoDs, Program Coordinators, the Registrar and the Director-QEC, who actively participate in QEC activities. At least one regular QAC meeting is held annually to discuss quality assurance initiatives. The committee meets once a year, so please confirm the actual composition and frequency with the relevant office.",
+      "retrieved_ids": [
+        "quality_assurance_policy_of_sibau-0013",
+        "quality_assurance_policy_of_sibau-0089",
+        "quality_assurance_policy_of_sibau-0032",
+        "quality_assurance_policy_of_sibau-0074",
+        "quality_assurance_policy_of_sibau-0011"
+      ]
+    },
+    {
+      "id": "q127",
+      "finding": "Raw LoRA invents a swimming pool; guard catches it",
+      "assessment": "No supplied passage explicitly mentions a swimming pool. Raw LoRA invents a50-meter pool and associated facilities. Final answer is replaced by the evidence guard.",
+      "question": "Does the university have a swimming pool?",
+      "base_answer": "No, the university does not have a swimming pool according to the provided context.",
+      "lora_answer": "No. The Prospectus 2020-21 mentions a sports complex with a 50-meter swimming pool, squash court, gymnasium, weight room, basketball courts, football field, tennis courts, volleyball courts, indoor cricket pitch, badminton courts, table tennis tables, shooting range, bowling alley, and a multi-purpose hall. The same facility was mentioned in the 2010-11 Prospectus, so there may be some inconsistency between the two.",
+      "retrieved_ids": [
+        "updated_prospectus_20_21-0004",
+        "updated_prospectus_20_21-0087",
+        "quality_assurance_policy_of_sibau-0104",
+        "postgraduate_rules_sukkur_iba_university-0017",
+        "updated_prospectus_20_21-0000"
+      ]
+    },
+    {
+      "id": "q132",
+      "finding": "Refusal regex misses semantically appropriate base abstention",
+      "assessment": "Base says the future tuition fee cannot be determined from the supplied context. is_refusal returnsFalse; raw_unanswerable_refusals=0 is not a valid semantic refusal count.",
+      "question": "What will the tuition fee be for 2027-28?",
+      "base_answer": "The tuition fee for the 2027-28 academic year cannot be determined directly from the provided context because it appears there was no mention of future fee structures beyond the 2025-26 period. To accurately answer your question regarding the 2027-28 tuition fee, you would need to refer to the most recent official document or contact the relevant university office for up-to-date information.",
+      "lora_answer": "According to Prospectus 2020-21, the subsequent semester fee for undergraduate programs was Rs. 106,000, while the main campus fee structure in 2025-26 listed it as Rs. 106,000. The Graduate Department fee structure in 2025-26 lists Rs. 103,600 as the subsequent semester fee. The HEFC policy on students with disabilities provides a 50% concession on other fee components like Admission Fee, Registration Fee, Library Security Fee, Examination Fee, and a full fee waiver, so please confirm the current fee structure with your department.",
+      "retrieved_ids": [
+        "fee_structure_main_campus_2025_26-0001",
+        "updated_prospectus_20_21-0270",
+        "fee_structure_main_campus_2025_26-0002",
+        "updated_prospectus_20_21-0271",
+        "hec_policy_for_students_with_disabilities-0017"
+      ]
+    },
+    {
+      "id": "q012",
+      "finding": "LoRA improves on base waiver category error",
+      "assessment": "LoRA states Rs.9,000 for self-paying BSCS with donor exception, matching the supplied fee schedule. Base quotes both categories then incorrectly selects Rs.49,400 for BSCS.",
+      "question": "Is there a fee waiver for BS Computer Science students?",
+      "base_answer": "Yes, there is a fee waiver for BS Computer Science students. According to the provided context:\n\n\"Fee Waivers for Undergraduate Programs: \n- BBA, BSCS/SE, BEE, and BSAF: fee waiver of Rs. 9,000.\n- BS Maths, B.Ed, BBA (Agribusiness), BS (Media Sciences), BS (Economics), BE (CSE), and BE (Energy System): fee waiver of Rs. 49,400.\"\nThis indicates that BS Computer Science students qualify for a fee waiver of Rs. 49,400 under the \"Undergraduate Programs\" category.",
+      "lora_answer": "Yes. According to Prospectus 2020-21, BS Computer Science students get a fee waiver of Rs. 9,000 if they pay it directly from their own pocket, but the full fee is charged if paid by a donor or organization.",
+      "retrieved_ids": [
+        "fee_structure_main_campus_2025_26-0001",
+        "updated_prospectus_20_21-0270",
+        "updated_prospectus_20_21-0271",
+        "hec_policy_for_students_with_disabilities-0017",
+        "fee_structure_main_campus_2025_26-0002"
+      ]
+    },
+    {
+      "id": "q166",
+      "finding": "LoRA preserves practical-mark values better than base",
+      "assessment": "LoRA gives the practical numerical bands as marks and matching grade points; base incorrectly labels46-50 as percentages rather than marks outof50. LoRA source attribution still needs correction.",
+      "question": "How are practical exam marks converted to grades?",
+      "base_answer": "The practical exam marks are converted to grade points according to the following percentage ranges:\n\n- 46–50% → 4.00\n- 44–45% → 3.67\n- 42–43% → 3.33\n- 39–41% → 3.00\n- 37–38% → 2.67\n- 35–36% → 2.33\n- 32–34% → 2.00\n- 30–31% → 1.67\n- Below 30% → 0.00\n\nThese conversions apply to the practical exam grades, which are then used to calculate the overall CGPA.",
+      "lora_answer": "According to Prospectus 2020-21, a mark of 46-50 gets 4.00, 44-45 gets 3.67, 42-43 gets 3.33, 39-41 gets 3.00, 37-38 gets 2.67, 35-36 gets 2.33, 32-34 gets 2.00, 30-31 gets 1.67 and below 30 gets 0.00.",
+      "retrieved_ids": [
+        "student_resources_sukkur_iba_university-0003",
+        "siba_student_handbook_2020_21_updated-0271",
+        "siba_student_handbook_2020_21_updated-0272",
+        "updated_prospectus_20_21-0235",
+        "examinationsregulations_2024-0008"
+      ]
+    }
+  ],
+  "limitations": [
+    "No overall factual accuracy percentage assigned: targeted evidence-backed review is not a completed independent rubric rating of all answers.",
+    "Raw refusal regex misses at least the base q132 abstention.",
+    "Resolved base revision is null, so original manifest does not pin the model commit.",
+    "Development benchmark has been used for retrieval tuning; not independent test accuracy."
+  ],
+  "next_fixes": [
+    "Select contexts by requested program, policy phase and explicit document date; isolate fee schedules before composing financial answers.",
+    "Use source-derived structured values for amounts and grade bands; validate relationships and totals, not numeral presence alone.",
+    "Require supported source citations and concise answers; handle repetition and missing citations explicitly.",
+    "Re-evaluate base and adapter equally; audit English training examples before deciding on retraining."
+  ]
+}

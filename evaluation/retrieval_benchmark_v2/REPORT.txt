@@ -1,0 +1,92 @@
+SIBAU CORRECTED BENCHMARK AND REAL RETRIEVAL RESULTS
+2026-12-09, Asia/Karachi
+
+CHANGES COMPLETED
+- Built evaluation/benchmarks/english_52_v2.jsonl from the original archive.
+- Replaced stale evidence mappings for all 48 answerable English questions.
+- Corrected/qualified exactly 12 flagged reference answers, preserving originals.
+- Kept source ambiguities and policy conflicts explicit rather than inventing a rule.
+- Expanded local_verified_evidence.json from 16 to 48 questions and added source-body
+  and index fingerprints. Validation now rejects changed index files or passage text.
+- Generation evaluation defaults to the corrected English regression benchmark.
+- Tightened the fee guard: handbook dates alone cannot date a fee schedule; tuition
+  questions need tuition-related amounts in the same passage; explicit body schedule
+  dates take precedence over document-cover dates. Equivalent year separators and
+  short/full academic-year notation are supported.
+- Retained the original archive, historical 80-question data, index and model weights.
+
+RUN CONFIGURATION
+- 52 English questions: 48 answerable, 4 unanswerable.
+- Actual production SentenceTransformers E5 + TF-IDF candidate union + BGE reranker.
+- Dense top 20 + lexical top 20; final top 5.
+- Cached models loaded offline. BGE fallback was disallowed.
+- Only question text entered retrieval; no reference answers or gold IDs entered it.
+- No LLM generation was performed.
+- Every question completed; progress, source scores, fingerprints and configuration
+  are stored in results.jsonl and manifest.json.
+
+RESULTS (CANONICAL EVIDENCE-ID METRICS)
+At least one mapped source at rank 1:       29/48 = 60.42%
+At least one mapped source in top 5:       45/48 = 93.75%
+Entire mapped source bundle in top 5:      40/48 = 83.33%
+Mean fraction of mapped IDs retrieved:             88.89%
+Unanswerable questions refused by guard:    4/4 = 100%
+Answerable questions refused by guard:      0/48
+Mean retrieval/reranking latency:           49.88 seconds on this CPU run
+
+FIRST-STAGE DIAGNOSTIC (SAME QUESTIONS, NO BGE)
+Dense top-5 canonical hit:                 36/48 = 75.00%
+Hybrid top-5 canonical hit:                42/48 = 87.50%
+Dense/lexical candidate union hit:         48/48 = 100%
+Full canonical bundle in candidate union:  47/48 = 97.92%
+Only q266's scoring-rubric passage was absent from its candidate union.
+BGE improved canonical hit@5 by 3 questions over hybrid ranking in this run.
+
+HOW TO INTERPRET THE NUMBERS
+These are retrieval coverage and refusal measurements, not generated-answer accuracy.
+Canonical IDs are deliberately fixed for this run. Equivalent passages can yield a
+canonical miss, and some mapped bundles contain supplementary material. No score was
+silently adjusted after observing results. See case_review.json for content review.
+The three zero-canonical-hit cases were q145, q142 and q041. All returned some alternate
+support, but q145 contains program/test-scope conflicts and q041 lacks the practical
+grade band. This is not a basis for claiming 100% overall accuracy.
+
+INCOMPLETE CANONICAL BUNDLES
+q273: Missing supplementary PhD interview/proposal detail; core reference facts present.
+q268: Missing Master's eligibility table continuation; core eligibility present.
+q266: Missing Master's 50/25/25 scoring rubric, including at candidate stage.
+q226: Core silence hours present; extra reference common-room/game details absent.
+q145: Different PhD program passage supplies matching core conditions; expected
+      Management Science passage absent, and higher-ranked test descriptions differ.
+q142: Equivalent MBA requirements from prospectus rather than expected handbook.
+q107: Conflicting permanent-expulsion rule from prospectus rather than Student Resources.
+q041: Theory A-grade threshold present, combined theory/practical reference table absent.
+
+WHAT TO FIX NEXT
+1. Retrieve linked sections/table continuations for multi-part questions, especially
+   the Master's admission rubric. Do not merely raise k and fill context with noise.
+2. Improve grading-table selection and program/policy scope. Relevant alternate sources
+   must be attributed accurately, and conflicting test requirements must not be merged.
+3. Extend scoring to reviewed fact groups and valid alternative source sets while
+   retaining these raw canonical scores as the baseline.
+4. Run base versus adapter generation on identical verified context. Earlier notebook
+   experiments show that correct retrieval does not ensure faithful generation.
+5. Use fresh unseen questions and more unanswerable cases for final accuracy claims.
+
+VALIDATION
+- Fee-guard and corrected-benchmark tests: 13 passed.
+- All non-API tests: 23 passed, 1 deselected.
+- Existing full-suite API smoke test stalled and was interrupted; it was not counted
+  as a pass. No API/frontend code was changed for this task.
+- Expanded evidence-map validator passed for all 48 mapped questions.
+- Corrected benchmark manifest matches the benchmark file.
+
+REPRODUCE
+  .\.venv311\Scripts\python.exe -m evaluation.build_corrected_benchmark
+  .\.venv311\Scripts\python.exe -m evaluation.validate_local_evidence
+  .\.venv311\Scripts\python.exe -m pytest tests -q -k "not test_api"
+  .\.venv311\Scripts\python.exe -m evaluation.run_candidate_diagnostic
+  .\.venv311\Scripts\python.exe -m evaluation.run_retrieval_benchmark
+
+Existing benchmark results resume only with matching fingerprints. For a changed
+retrieval implementation, use a new --output directory to preserve this baseline.

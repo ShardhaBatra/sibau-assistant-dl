@@ -1,0 +1,283 @@
+{
+  "publication_readiness": "Not ready under the user condition that material improvements be resolved.",
+  "integrity": "Verified all104 unique pairs, package/adapter/prompt hashes, scope selection and finalization replay without neural inference.",
+  "results_archive_sha256": "bef96e0fd77dd96c6a0c97d1a30e96be5b487b2bc9ad8ba8e3e9dc02508d2167",
+  "comparison": {
+    "historical_v32": {
+      "base_rag": {
+        "questions": 52,
+        "raw_answerable_refusals": 1,
+        "raw_unanswerable_refusals": 2,
+        "guarded_answerable_refusals": 1,
+        "guarded_unanswerable_refusals": 4,
+        "guard_overrides": 4,
+        "token_limit_reached": 0,
+        "answers_with_invalid_citation_labels": 0,
+        "answers_with_numeric_warnings": 11,
+        "mean_generation_s": 4.434
+      },
+      "lora_rag": {
+        "questions": 52,
+        "raw_answerable_refusals": 0,
+        "raw_unanswerable_refusals": 0,
+        "guarded_answerable_refusals": 0,
+        "guarded_unanswerable_refusals": 4,
+        "guard_overrides": 4,
+        "token_limit_reached": 1,
+        "answers_with_invalid_citation_labels": 0,
+        "answers_with_numeric_warnings": 12,
+        "mean_generation_s": 7.615
+      },
+      "accuracy": "Pending evidence-based human rating; diagnostic flags are not correctness scores.",
+      "scope": "52 English development/regression questions; not an untouched test."
+    },
+    "grounded_v33": {
+      "base_rag": {
+        "questions": 52,
+        "raw_answerable_refusals": 0,
+        "raw_unanswerable_refusals": 2,
+        "guarded_answerable_refusals": 1,
+        "guarded_unanswerable_refusals": 4,
+        "guard_overrides": 4,
+        "token_limit_reached": 0,
+        "answers_with_invalid_citation_labels": 0,
+        "answers_with_numeric_warnings": 13,
+        "mean_generation_s": 4.561,
+        "final_answer_origins": {
+          "source_excerpt": 41,
+          "guard": 4,
+          "refusal": 1,
+          "source_fields": 6
+        },
+        "raw_answers_with_citations": 3,
+        "final_answers_with_citations": 47,
+        "final_answers_with_numeric_warnings": 0
+      },
+      "lora_rag": {
+        "questions": 52,
+        "raw_answerable_refusals": 0,
+        "raw_unanswerable_refusals": 0,
+        "guarded_answerable_refusals": 1,
+        "guarded_unanswerable_refusals": 4,
+        "guard_overrides": 4,
+        "token_limit_reached": 1,
+        "answers_with_invalid_citation_labels": 0,
+        "answers_with_numeric_warnings": 12,
+        "mean_generation_s": 7.555,
+        "final_answer_origins": {
+          "source_excerpt": 41,
+          "guard": 4,
+          "refusal": 1,
+          "source_fields": 6
+        },
+        "raw_answers_with_citations": 0,
+        "final_answers_with_citations": 47,
+        "final_answers_with_numeric_warnings": 0
+      },
+      "accuracy": "Pending evidence-based human rating; diagnostic flags are not correctness scores.",
+      "scope": "52 English development/regression questions; not an untouched test."
+    },
+    "note": "No automatic factual accuracy score. Final source-field/excerpt answers are system outputs, not evidence of model improvement. Historical base revision is unknown.",
+    "changed_contexts": [
+      "q282",
+      "q012",
+      "q005",
+      "q004"
+    ]
+  },
+  "identical_final_base_lora_answers": 52,
+  "resolved_base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "findings": [
+    {
+      "id": "q005",
+      "question": "What is the total admission cost for BS students?",
+      "assessment": "Source-field rendering fixes Rs.128,000 total and three fee components. Raw base still shows inconsistent arithmetic; raw LoRA gives an unsupported source year.",
+      "final_answer": "According to Fee Structure Main Campus 2025-26 [1], the total at admission is Rs. 128,000: admission fee Rs. 20,000, tuition fee Rs. 106,000, and refundable library security Rs. 2,000. This is the listed schedule total before any separately applicable waiver.",
+      "base_raw": "The total admission cost for BS students includes:\n\n- Admission Fee: Rs. 20,000\n- Development Fee, Exam Material Fee, Lab Cum Library Fee, SISC Contribution, and Page/Spider Charges: Rs. 106,000\n\nTotal Admission Cost = Admission Fee + Tuition Fee\n= Rs. 20,000 + Rs. 106,000\n= Rs. 128,000\n\nTherefore, the total admission cost for BS students is Rs. 128,000.",
+      "lora_raw": "According to Prospectus 2024-25, the main campus charge per student is Rs. 128,000 at admission, which includes tuition, development, exam material, lab library charges, SISC contribution and page/spider charges. The subsequent semester fee is Rs. 106,000.",
+      "base_warnings": [
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 2024, 25. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q004",
+      "question": "How much do I have to pay in total at the time of admission in an undergraduate program?",
+      "assessment": "Source-field rendering supplies the correct full admission total and components.",
+      "final_answer": "According to Fee Structure Main Campus 2025-26 [1], the total at admission is Rs. 128,000: admission fee Rs. 20,000, tuition fee Rs. 106,000, and refundable library security Rs. 2,000. This is the listed schedule total before any separately applicable waiver.",
+      "base_raw": "At the time of admission, you will be required to pay a total of Rs. 128,000. This includes:\n\n- Admission Fee: Rs. 20,000\n- Development Fee, Exam Material Fee, Lab Cum Library Fee, SISC Contribution, and Page/Spider Charges: Rs. 106,000\n\nThe total amount at the time of admission is Rs. 128,000.",
+      "lora_raw": "According to Prospectus 2024-25, the total fees at the time of admission include the tuition fee of Rs. 106,000 plus the library security refundable charge of Rs. 2,000, making the total Rs. 128,000. The development fee, exam material fee, lab cum library fee, SISC contribution and page/spider charges were merged into the tuition fee for 2025-26.",
+      "base_warnings": [
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 2024, 25. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q012",
+      "question": "Is there a fee waiver for BS Computer Science students?",
+      "assessment": "Source-field rendering binds the Rs.9,000 waiver to self-paying BSCS and preserves donor exception. Raw base still incorrectly chooses Rs.49,400.",
+      "final_answer": "According to Fee Structure Main Campus 2025-26 [1], self-paying BSCS students have a fee waiver of Rs. 9,000. If paid by a donor or organization, the full fee is charged. [1]",
+      "base_raw": "Yes, there is a fee waiver for BS Computer Science students. The fee waiver amount is Rs. 49,400 if paid by a donor or organization. [1]",
+      "lora_raw": "Yes. According to Prospectus 2024-25, if a BS Computer Science student pays the fee directly, it is waived but the full amount is charged. The fee waiver applies to self-payers only, so please confirm the current rule with your department.",
+      "base_warnings": [],
+      "lora_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 2024, 25. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q041",
+      "question": "What percentage do I need for an A grade?",
+      "assessment": "Source-field rendering preserves 93 and above and the practical band. Raw models still misread the question/boundary.",
+      "final_answer": "According to Student Resources - Sukkur IBA University [1], the A band is 93 and above for theory and 46-50 for practical, as listed in the grading table.",
+      "base_raw": "According to the provided context, to achieve an A grade, a student needs a cumulative grade point average (CGPA) of 4.00. This can be found in the \"Grading Policy\" section of the Sukkur IBA University's Student Resources document, specifically on page 1.",
+      "lora_raw": "According to Prospectus 2020-21, an A is 93-100%, which means more than 93%. An A- is 87-92%, so between 87 and 92.",
+      "base_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 1. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q040",
+      "question": "What GPA is an A- grade worth?",
+      "assessment": "Source-field rendering correctly preserves A-minus3.67 grade points.",
+      "final_answer": "According to Student Resources - Sukkur IBA University [1], A- is worth 3.67 grade points.",
+      "base_raw": "According to the provided context, an A-grade is equivalent to 3.67 cumulative grade points average (CGPA).",
+      "lora_raw": "According to Prospectus 2020-21, an A- is worth 3.67 grade points, which is equivalent to 87-92 percentage marks.",
+      "base_warnings": [
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q266",
+      "question": "How is admission decided for Master's programs at Sukkur IBA?",
+      "assessment": "Source-field rendering supplies entrance50, essay25, interview25, plus eligibility citation.",
+      "final_answer": "Candidates must meet academic eligibility [1]. According to Postgraduate-Rules-Sukkur-IBA-University [2], the admission scorecard is Entrance Exam: 50, Essay Writing: 25, Interview Performance: 25, out of 100.",
+      "base_raw": "Based on the given context:\n\n1. **Academic Eligibility**: Candidates must complete 16 years of education with a bachelor's degree (minimum 130 credit hours) from an HEC-recognized university or institution.\n   \n2. **Performance in Entrance Exam**: Candidates must perform well in either the SIBA Testing Service (STS), NTS-GAT General Test, or another recognized test.\n\n3. **Interview Performance**: Candidates must demonstrate good performance during interviews.\n\n4. **Essay Writing**: Candidates must write a minimum of 250-word essay.\n\n5. **Decision Making**:\n   - For candidates with a bachelor's degree equivalent to 16 years of education, the admission committee may consider transcripts if they meet the minimum requirements.\n   - For candidates with a bachelor's degree equivalent to 16 years but less than 2 years of master's degree experience, the committee might also review transcripts.\n\nThe admission process involves multiple assessments including academic qualifications, performance in tests, and personal evaluations, culminating in a comprehensive assessment of each candidate's suitability for the program.",
+      "lora_raw": "According to the Postgraduate Rules, candidates must meet Academic Eligibility (16 years of education with four years of a bachelor's degree from an HEC recognized institution), perform well in the entrance exam (STT/GAT or another recognized test), pass the interview and write an essay. The Admission Committee decides each parameter separately, so if a candidate fails in one area they may still be admitted. The Admission Rubric gives more details, but the rules say the Admission Committee considers the total score out of 100, so please confirm with the relevant office.",
+      "base_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 5. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied.",
+        "A numerical duration is absent from the supplied passages."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q273",
+      "question": "What are the PhD admission requirements in the Postgraduate Rules?",
+      "assessment": "Fallback chooses the postgraduate table of contents instead of the retrieved PhD admission requirements. Generation-time answer coverage regresses despite unchanged retrieval.",
+      "final_answer": "The generated answer did not pass the evidence checks. Relevant source excerpt (not a complete verified answer):\n\n> Sukkur IBA University Merit-Quality-Excellence Academic Rules Master’s and PhD Programs Table of Contents 1. Postgraduate Programs at Sukkur IBA University ............................................................................... 3 2. Admission Criteria (Master’s Program) ............................................................................................... 3 3. Admission Criteria (PhD Program) ....................................................................................................... 7 4. Assessment Policy (Master’s Program) ............................................................................................... 8 4.1 Course Assessment ................................................................................................................................. 9 4.2 Thesis Assessment (Master’s Programs) ............................................................................................. 10 5. Assessment Policy (PhD Programs at Sukkur IBA University) .......................................................... 14 5.1 Course Assessment ............................................................................................................................... 14 5.2 Thesis Assessment (PhD Programs) ..................................................................................................... 15 5.4 Comprehensive Examination Requirement for PhD Degree .............................................................. 19 6. Semester Workload [3]",
+      "base_raw": "To secure admission to Sukkur IBA University's PhD program, candidates must meet the following requirements:\n\n1. **Academic Eligibility**: \n   - Bachelor's degree: Must hold a bachelor's degree from a recognized institution.\n   - Minimum four-year bachelor's degree with a total of 130 credit hours.\n   - Two-year master's degree with a minimum of six credit hours dedicated to a thesis project.\n   - Minimum CGPA of 3.0 in the master's degree.\n\n2. **Entrance Exam**:\n   - Pass either the Sukkur IBA University's entrance examination with a minimum 60% score or obtain a valid score from another recognized testing service.\n\n3. **Interview Performance**:\n   - Candidates are required to undergo an interview with a faculty panel consisting of experts from the relevant fields.\n\n4. **Research Proposal**:\n   - Submit a comprehensive research proposal along with the admission form, detailing the research intent and methodology.\n\nThese requirements are outlined in the provided rules and guidelines, emphasizing the importance of academic qualifications, performance in standardized tests, and adherence to specific procedures before being considered for admission to Sukkur IBA University's PhD program.",
+      "lora_raw": "According to the Postgraduate Rules, the PhD program requires a master's degree with at least six credit hours of thesis work from an HEC recognized institution, with a minimum CGPA of 3.0. It may require clearing an entrance test like the NTS/GAT subject test or the ETS GRE subject test, and the candidate must submit a research proposal indicating the planned research. The sources say the same thing, so please confirm with the relevant office.",
+      "base_warnings": [
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q447",
+      "question": "What fee concessions are given to students with disabilities?",
+      "assessment": "Fallback cuts the fee-concession clause before its examples and conditions. Raw LoRA still repeats invented fee categories to the token limit.",
+      "final_answer": "The generated answer did not pass the evidence checks. Relevant source excerpt (not a complete verified answer):\n\n> Some textbooks are also available in other formats -- such as large print versions, e-books, or media with closed captioning, audio versions -- that may be more accessible for students with disabilities. University's library should be equipped with standard textbooks in alternate formats, or should make them available on request. d. Specialized Trainings on using learning aids for students with dlsabilities and staff/faculty, when needed. e. Access and assistance in libraries, laboratories, cafeterias and sports centers. f. Full Tuition Fee waivers, and 50 % concessions on other fee components such [2]",
+      "base_raw": "According to the HEC Policy for Students with Disabilities, students with disabilities are entitled to various fee concessions:\n\n1. **Full Tuition Fee Waivers**: This includes full tuition fee waivers.\n2. **50% Concessions on Other Fee Components**:\n   - Admission Fee\n   - Registration Fee\n   - Library Security Fee\n   - Examination Fee\n\nThese concessions apply based on the specific policy outlined in the context. For instance, under point (g) of the policy, \"Age relaxation in admission requirements\" and \"quota as per the national and provincial legislation,\" along with \"alternate suitable entrance test arrangements,\" indicate that there might be additional concessions beyond just the tuition fee waiver. However, without explicit mention of these alternatives in the provided text, we cannot specify which ones directly relate to the fee concessions mentioned here.",
+      "lora_raw": "According to the HEC policy adopted by Sukkur IBA, tuition fees are waived completely and 50% concession is allowed on other fee components like Admission Fee, Registration Fee, Library Security Fee, Examination Fee, Library Membership Fee, Library Fine Fee, Library Loan Fee, Library Renewal Fee, Library Late Fee, Library Computer Fee, Library Media Center Fee, Library Multimedia Fee, Library Video Rental Fee, Library DVD Rental Fee, Library CD Rental Fee, Library Music Rental Fee, Library Music Download Fee, Library Music Streaming Fee, Library Music Streaming Subscription Fee, Library Music Streaming License Fee, Library Music Streaming License Agreement Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement Renewal Fee, Library Music Streaming License Agreement",
+      "base_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 1, 2. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied.",
+        "Repeated eight-word phrase detected.",
+        "Generation reached the token limit."
+      ]
+    },
+    {
+      "id": "q282",
+      "question": "What is the CGPA requirement for PhD scholars?",
+      "assessment": "Scope selection correctly isolates the PhD progression passage, but fallback spends most of its budget on preceding grade rows and cuts the progression clause.",
+      "final_answer": "The generated answer did not pass the evidence checks. Relevant source excerpt (not a complete verified answer):\n\n> B+ 82-86 3.33 B 77-81 3.00 B- 72-76 2.67 C+ 68-71 2.33 C 64-67 2.00 C- 60-63 1.67 Fail Below 60 0.00 A Cumulative Grade Point Average (CGPA) is computed at the end of the semester based on following formula, CGPA=Sum of (Credit Hours of all Courses X Grade Points Earned in Course) / Sum of Credit Hours of all Course Following rules would be applied before promotion of scholar from to the next semester, Dropout Policy  The minimum requirement at the end of each semester is CGPA 3.0 [1]",
+      "base_raw": "The CGPA requirement for PhD scholars at Sukkur IBA University is 3.0 or above. If a PhD scholar fails to meet this requirement after completing the course work and comprehensive examination requirements within the specified timeframe, they will be dropped from the program.",
+      "lora_raw": "According to Prospectus 2020-21, the CGPA requirement for PhD candidates is 3.0 or above. If it falls between 2.5 and 3.0, the candidate gets first probation with an aim to reach 3.0, which means failing the course brings immediate expulsion.",
+      "base_warnings": [
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 2020, 21. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q345",
+      "question": "What accreditations and recognitions does Sukkur IBA mention in its prospectus?",
+      "assessment": "New false refusal on an answerable accreditation question. Literal keyword matching misses inflected forms such as accreditations versus accredited and recognitions versus recognized.",
+      "final_answer": "I don't have enough information about this in the university documents. Please check with the relevant office to confirm.",
+      "base_raw": "Based on the provided context:\n\n1. Sukkur IBA is accredited by the Association to Advance Collegiate Schools of Business (AACSB).\n2. It is accredited by the National Business Education Accreditation Council (NBEAC) with an \"W\" category.\n3. Its computer science programs are accredited by the National Computing Education Accreditation Council (NCEAC) with an \"W\" category.\n4. Its engineering programs are recognized by the Pakistan Engineering Council (PEC).\n5. It is a member of the American Public Health Association (APHA).\n6. It is a member of the International Association of Universities (IAU).\n7. It is a member of the European Association of Institutions of Higher Education (EAIHES).\n8. It is a member of the Association of MBAs (AMBA).\n9. It is a member of the Association of Graduate Schools (AGS).\n\nThese are the specific accreditations and recognitions mentioned in the context regarding Sukkur IBA.",
+      "lora_raw": "According to Prospectus 2020-21, Sukkur IBA is a member of AACSB and in the process of submitting an Initial Self-Assessment Report (iSER); it is a member of AMDISA and in the process of submitting an SAQS Accreditation Self-Assessment Report; it is also a member of APQN, INQAAHI, EQUIS, Talloires Network, AACSB and AMDISA. It was accredited by NBEAC with the highest category W, and its computer science programs were accredited by NCEAC with the same category. Its engineering program is recognized by PEC. The campus management solution and learning management software are available.",
+      "base_warnings": [
+        "Numeric claims not found verbatim in the question or retrieved passages: 1, 2, 3, 4, 5, 6, 7, 8, 9. This check is a warning, not a factuality verdict.",
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied."
+      ]
+    },
+    {
+      "id": "q249",
+      "question": "What emergency medical help is available for students?",
+      "assessment": "Guarded excerpt removes the invented response time, but includes unrelated cafeteria/shop information. Raw LoRA still invents15-minute response time.",
+      "final_answer": "The generated answer did not pass the evidence checks. Relevant source excerpt (not a complete verified answer):\n\n> (Sunday 9:30 a.m to 6:00 p.m). The rate list is displayed by the administration of Sukkur IBA University at counter of cafeteria. Tuck shop provides all the necessary items required by the resident community of Sukkur IBA University. The Sukkur IBA University Tuck shop is open on all working days from 9:00 AM to 9:00 PM. Emergency Medical Services Arrangements are being made for emergency medical treatment for Sukkur IBA University students . 24 hours designated vehicle with driver is available for any medical treatment. Photostats & Stationery Sukkur IBA [1]",
+      "base_raw": "Emergency Medical Help Available:\n\nFor Sukkur IBA University students, an arrangement has been made for emergency medical treatment. This includes:\n\n- A designated 24-hour vehicle with a driver available for medical emergencies.\n- Immediate access to medical care through the ambulance service provided by the local government or private hospitals.\n\nThe university ensures that students receive prompt attention during critical situations, providing comprehensive coverage for their health needs.",
+      "lora_raw": "According to Prospectus 2020-21, 24-hour medical help is arranged through a designated vehicle with a driver, which can reach the campus within 15 minutes. The hospital is located in Sukkur, so it might take longer if the student needs urgent care outside the city limits.",
+      "base_warnings": [
+        "No numbered source citation was supplied."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied.",
+        "A numerical duration is absent from the supplied passages."
+      ]
+    },
+    {
+      "id": "q226",
+      "question": "What are the silence hours in the hostel?",
+      "assessment": "Correctly cited raw time answer is rejected by a numerical string check; source and answer time notation differ. This is not proof that the time claim is false.",
+      "final_answer": "The generated answer did not pass the evidence checks. Relevant source excerpt (not a complete verified answer):\n\n> xiv) A resident shall not indulge in any amusement, which is likely to cause nuisance to others. Residents must not make any kind of noise during the silence time zone (11.00 p.m. to 6.00 a.m.). xv) Religious ceremonies are not permitted in the hostels. No political or religious gathering is allowed in the Hostel premises. xvi) The residents are not allowed to gamble or to use any intoxicant and narcotic. Violation of this rule shall render a resident liable to expulsion from the Institute in addition to any criminal proceeding [1]",
+      "base_raw": "According to the context, the silence hours in the hostel are from 11:00 p.m. to 6:00 a.m. [1]",
+      "lora_raw": "According to the 2020-21 Student Handbook, residents must not make any kind of noise during the silence time zone, which runs from 11:00 p.m. to 6:00 a.m., including music, singing, playing games, shouting, talking loudly, reciting poetry, reading aloud, playing instruments, blowing horns, whistling, beating drums, clapping hands, ringing bells, banging pots and pans, or speaking in a voice louder than normal conversation.",
+      "base_warnings": [
+        "Numerical claims are not all present in the cited sources."
+      ],
+      "lora_warnings": [
+        "No numbered source citation was supplied."
+      ]
+    }
+  ],
+  "conclusion": "Six narrowly scoped source-field outputs improved. The citation gate and lexical excerpt fallback over-replace model answers and introduce incomplete or irrelevant outputs. No final answer in either variant has model origin. This is not evidence of LoRA answer accuracy improvement.",
+  "next_fixes": [
+    "Preserve source-field renderers; keep raw-model and final-system evaluations separate.",
+    "Repair fallback selection: exclude tables of contents, preserve relevant anchors, match inflected terms, select complete question-relevant sentences/clauses and preserve exceptions.",
+    "Treat missing citations as a formatting/support-recovery issue; do not automatically replace a useful answer with an arbitrary keyword window. Never fabricate citations or treat label presence as support proof.",
+    "Normalize list numbering and equivalent time/number formats before numeric checks; explicitly distinguish such diagnostic flags from factual errors.",
+    "Use saved outputs to regression-test postprocessing before another costly neural rerun."
+  ],
+  "limits": [
+    "No overall factual accuracy percentage assigned.",
+    "Zero final numeric-string warnings is expected for copied excerpts and does not establish semantic correctness.",
+    "Original V3.2 base commit was unrecorded, so historical raw generation comparison is not guaranteed byte-identical model weights."
+  ]
+}

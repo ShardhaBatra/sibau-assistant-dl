@@ -1,0 +1,2 @@
+# Research snapshots contain byte-level SHA256 evidence. Preserve exact bytes on every platform.
+* -text

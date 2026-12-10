@@ -1,0 +1,21 @@
+V3.4 postprocessing replay
+
+Offline replay of 104 saved raw outputs on 52 English development questions. No new model, training or retrieval run.
+
+Not measured. Literal support and format checks do not establish completeness or semantic accuracy.
+
+base_rag
+Before: {'source_excerpt': 41, 'guard': 4, 'refusal': 1, 'source_fields': 6}
+After: {'source_excerpt': 41, 'guard': 4, 'source_fields': 6, 'model': 1}
+Answerable refusals after: []
+
+lora_rag
+Before: {'source_excerpt': 41, 'guard': 4, 'refusal': 1, 'source_fields': 6}
+After: {'source_excerpt': 42, 'guard': 4, 'source_fields': 6}
+Answerable refusals after: []
+
+All frozen V3.3 outputs reproduced; all old source-field answers and guards unchanged.
+All selected excerpts are exact source ranges and exclude contents pages.
+No 90-word cuts are made; existing OCR/chunk fragments can remain in the source.
+Citation recovery requires literal sentences and adjacent conditions; no fuzzy citation attachment.
+Review comparison.csv and contexts.json before claiming improved factual accuracy.

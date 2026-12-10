@@ -1,0 +1,35 @@
+{
+  "chunks": 1190,
+  "unique_ids": 1190,
+  "documents": 40,
+  "embedding_shape": [
+    1190,
+    384
+  ],
+  "embedding_dtype": "float32",
+  "finite_values": true,
+  "norm_min": 0.9999998807907104,
+  "norm_max": 1.0000001192092896,
+  "zero_vectors": 0,
+  "empty_bodies": [],
+  "short_bodies_under_30_words": 244,
+  "duplicate_normalized_bodies": [],
+  "missing_fields": {
+    "id": 0,
+    "doc": 0,
+    "section": 0,
+    "page": 0,
+    "body": 0,
+    "text": 0
+  },
+  "metadata": {
+    "backend": "st",
+    "model": "intfloat/multilingual-e5-small"
+  },
+  "sha256": {
+    "chunks.jsonl": "78e50adb7e31210acb5cc8cb1fe9898acc35fc278e570da2abf863104842084c",
+    "embeddings.npy": "17967dc020620bd40faede923368a8988a412fdab6c7791f15957542c1ecdbfd",
+    "meta.json": "7bdf325ff44679d4f65c5a1a60bdc6f6167502d298ad6f0e8fc286f318e83547"
+  },
+  "limitation": "Counts and norms do not establish text-to-embedding row correspondence."
+}

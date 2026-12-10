@@ -1,7 +1,9 @@
-"""Run the held-out test questions through modes A-D and write results + a rating sheet.
+"""Run the corrected English regression benchmark through modes A-D.
 
   python -m evaluation.run_eval --modes A B C D
 Outputs: evaluation/results.jsonl and evaluation/rating_sheet.csv (fill `rating` by hand: correct/partial/wrong).
+The default benchmark has been used for development; it is not an untouched test.
+Use --test explicitly for another dataset.
 """
 import argparse
 import csv
@@ -13,7 +15,7 @@ from sibau import config, pipeline
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--test", type=Path, default=config.QA_DIR / "sft" / "test_qa.jsonl")
+    ap.add_argument("--test", type=Path, default=Path(__file__).resolve().parent / "benchmarks" / "english_52_v2.jsonl")
     ap.add_argument("--modes", nargs="+", default=list("ABCD"))
     ap.add_argument("--out", type=Path, default=Path("evaluation"))
     a = ap.parse_args()

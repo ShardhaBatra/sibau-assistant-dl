@@ -1,0 +1,19 @@
+{
+  "checks": "Packaged imports, source-field extraction, scope selection, prompt construction and local tokenization pass. Program-specific waiver extraction and final package hashes verified.",
+  "tests": {
+    "passed": 48,
+    "excluded": "existing test_api; synchronous stream-safety regression is covered separately"
+  },
+  "changed_contexts": [
+    "q282",
+    "q012",
+    "q005",
+    "q004"
+  ],
+  "maximum_prompt_tokens": 2421,
+  "input_token_limit": 8192,
+  "retrieval": "Frozen V3.2 rankings; no new embedding or reranker inference.",
+  "generation": "No local model inference. New answer accuracy remains unmeasured until user-run Colab results are reviewed.",
+  "limitation": "Citation, numeric and repetition checks do not prove semantic faithfulness. Source excerpts are not verified complete answers.",
+  "source_fields_include": "Fee totals, program-specific waiver amounts/conditions, grade rows, and Masters admission scorecard."
+}
